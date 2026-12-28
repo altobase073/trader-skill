@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRADER SKILL V3</title>
+<title>TRADER SKILL V4</title>
 <style>
 :root{
 --bg:#080d17;--panel:#121b2b;--panel2:#1a2940;
@@ -17,7 +17,10 @@ body{
 margin:0;background:var(--bg);color:var(--white);
 font-family:Arial,Tahoma,sans-serif;line-height:1.7
 }
-header{background:#111a29;padding:20px;border-bottom:1px solid var(--line)}
+header{
+background:#111a29;padding:20px;
+border-bottom:1px solid var(--line)
+}
 .brand{font-size:25px;font-weight:bold}
 .brand span{color:var(--gold)}
 .subtitle{color:var(--muted);font-size:12px}
@@ -26,7 +29,7 @@ nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0}
 nav button{
 white-space:nowrap;background:var(--panel);color:white;
 border:1px solid var(--line);border-radius:8px;
-padding:10px 14px;cursor:pointer
+padding:10px 13px;cursor:pointer
 }
 nav button.active{background:var(--blue)}
 section{display:none}
@@ -37,58 +40,91 @@ h3{font-size:16px;margin-top:0}
 background:var(--panel);border:1px solid var(--line);
 border-radius:13px;padding:15px;margin-bottom:14px
 }
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:10px
+}
 .metric{background:var(--panel2);padding:13px;border-radius:9px}
 .metric small{color:var(--muted);display:block}
 .metric strong{font-size:20px}
-.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px}
+.pill{
+display:inline-block;padding:4px 10px;
+border-radius:20px;font-size:12px
+}
 .blue{background:#183b6c;color:#9dc5ff}
 .green{background:#124432;color:#73e7b5}
 .red{background:#4b202c;color:#ff9eaa}
 .gold{background:#47391c;color:#f4d887}
-.note{background:#292318;border-right:3px solid var(--gold);padding:11px;border-radius:7px;color:#f5dfa5;font-size:13px;margin:12px 0}
+.note{
+background:#292318;border-right:3px solid var(--gold);
+padding:11px;border-radius:7px;color:#f5dfa5;
+font-size:13px;margin:12px 0
+}
 .muted{color:var(--muted)}
+.row{
+display:flex;justify-content:space-between;
+gap:8px;align-items:center;flex-wrap:wrap
+}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .levels{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.level{background:#0c1422;border:1px solid var(--line);padding:12px;border-radius:9px}
+.level{
+background:#0c1422;border:1px solid var(--line);
+padding:12px;border-radius:9px
+}
 .level small{display:block;color:var(--muted);font-size:12px}
 .level strong{font-size:18px}
 .entry{border-top:3px solid var(--blue)}
 .stop{border-top:3px solid var(--red)}
 .target{border-top:3px solid var(--green)}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-button.action{
-background:var(--blue);color:white;border:0;
-padding:11px 15px;border-radius:8px;cursor:pointer
+.empty{
+border:1px dashed #43516a;border-radius:10px;
+padding:22px;text-align:center;color:var(--muted)
 }
 select{
 background:#0c1422;color:white;border:1px solid var(--line);
 padding:11px;border-radius:8px;width:100%;margin:5px 0 12px
 }
-.empty{border:1px dashed #43516a;border-radius:10px;padding:22px;text-align:center;color:var(--muted)}
+button.action{
+background:var(--blue);color:white;border:0;
+padding:11px 15px;border-radius:8px;cursor:pointer
+}
 table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:right;padding:10px;border-bottom:1px solid var(--line)}
+td,th{
+text-align:right;padding:10px;border-bottom:1px solid var(--line)
+}
+th{color:#b8c9e2}
+.reason{
+background:#0c1422;border:1px solid var(--line);
+padding:13px;border-radius:9px;margin:9px 0
+}
+.reason h3{margin-bottom:4px}
+.reason p{margin:5px 0;color:var(--muted);font-size:13px}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
-@media(max-width:430px){.levels{grid-template-columns:1fr 1fr}.container{padding:11px}}
+@media(max-width:430px){
+.levels{grid-template-columns:1fr 1fr}
+.container{padding:11px}
+.brand{font-size:22px}
+}
 </style>
 </head>
 <body>
 
 <header>
 <div class="brand">TRADER <span>SKILL</span></div>
-<div class="subtitle">منصة التحليل والمحاكاة التعليمية</div>
+<div class="subtitle">Educational Analysis & Simulation Platform</div>
 </header>
 
 <div class="container">
 
 <div class="row">
 <span class="pill gold">وضع المحاكاة التعليمية</span>
-<span class="pill blue">VERSION 3.0</span>
+<span class="pill blue">VERSION 4.0</span>
 </div>
 
 <nav>
 <button class="active" onclick="openTab('home',this)">الرئيسية</button>
 <button onclick="openTab('opportunities',this)">الفرص</button>
+<button onclick="openTab('why',this)">تفسير التحليل</button>
 <button onclick="openTab('analysis',this)">التحليل</button>
 <button onclick="openTab('chart',this)">الشارت</button>
 <button onclick="openTab('alerts',this)">التنبيهات</button>
@@ -96,107 +132,165 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <button onclick="openTab('settings',this)">الإعدادات</button>
 </nav>
 
+<!-- HOME -->
 <section id="home" class="active">
 <h2>لوحة التحكم الرئيسية</h2>
+
 <div class="grid">
 <div class="metric"><small>الفرص النشطة</small><strong>0</strong></div>
 <div class="metric"><small>الفرص الملغاة</small><strong>0</strong></div>
 <div class="metric"><small>الفرص المنتهية</small><strong>0</strong></div>
-<div class="metric"><small>اتصال البيانات</small><strong style="font-size:16px;color:var(--gold)">غير متصل</strong></div>
+<div class="metric"><small>مصادر البيانات</small><strong style="font-size:15px;color:var(--gold)">غير متصلة</strong></div>
 </div>
+
 <div class="card" style="margin-top:15px">
 <h3>حالة النظام</h3>
-<p class="muted">TRADER SKILL V3 – واجهة الفرص والتحليل متعدد الأطر الزمنية.</p>
-<div class="note">لا توجد بيانات سوق متصلة حالياً. لن يتم إنشاء أسعار أو توصيات تداول فعلية.</div>
+<p class="muted">TRADER SKILL V4 – مركز التحليل والتفسير التعليمي.</p>
+<div class="note">
+لا توجد بيانات سوق مباشرة متصلة. جميع المستويات والسيناريوهات غير مفعّلة حتى توفر البيانات المناسبة.
 </div>
+</div>
+
 <div class="card">
-<h3>مواصفات النظام المعتمدة</h3>
-<p>• تحليل الأطر الزمنية من M1 إلى D1.</p>
-<p>• مقارنة توافق الأطر الزمنية.</p>
-<p>• عرض الدخول ووقف الخسارة وثلاثة أهداف.</p>
-<p>• صلاحية ديناميكية بحد أقصى 4 ساعات.</p>
-<p>• متابعة وإعادة تقييم السيناريوهات.</p>
+<h3>مكونات النظام</h3>
+<p>✓ تحليل متعدد الأطر الزمنية.</p>
+<p>✓ عرض Entry وSL وTP1 وTP2 وTP3.</p>
+<p>✓ تفسير أسباب التقييم.</p>
+<p>✓ متابعة الصلاحية الديناميكية.</p>
+<p>✓ سجل تاريخي للسيناريوهات.</p>
 </div>
 </section>
 
+<!-- OPPORTUNITIES -->
 <section id="opportunities">
 <h2>الفرص التعليمية – ACTIVE OPPORTUNITIES</h2>
 
 <div class="note">
-هذه بطاقة العرض الأساسية التي ستظهر فيها تفاصيل السيناريو عند توفر بيانات التحليل. الشرطات تعني أن القيم لم تُحسب بعد.
+هذه بطاقة تفاصيل السيناريو التي ستُستخدم عند توفر بيانات تحليل مناسبة.
 </div>
 
 <div class="card">
 <div class="row">
-<h3>بطاقة تفاصيل السيناريو</h3>
+<h3>تفاصيل السيناريو</h3>
 <span class="pill gold">بانتظار البيانات</span>
 </div>
 
 <div class="grid">
-<div class="metric">
-<small>الأصل المالي</small>
-<strong style="font-size:17px">XAUUSD</strong>
-</div>
-<div class="metric">
-<small>نوع السيناريو</small>
-<strong style="font-size:17px">—</strong>
-</div>
-<div class="metric">
-<small>الإطار الزمني</small>
-<strong style="font-size:17px">—</strong>
-</div>
+<div class="metric"><small>الأصل المالي</small><strong style="font-size:17px">—</strong></div>
+<div class="metric"><small>نوع السيناريو</small><strong style="font-size:17px">—</strong></div>
+<div class="metric"><small>الفريم</small><strong style="font-size:17px">—</strong></div>
 </div>
 
 <hr>
 <h3>مستويات السيناريو</h3>
 
 <div class="levels">
-<div class="level entry">
-<small>ENTRY – سعر الدخول</small>
-<strong>—</strong>
-</div>
-<div class="level stop">
-<small>SL – وقف الخسارة</small>
-<strong>—</strong>
-</div>
-<div class="level target">
-<small>TP1 – الهدف الأول</small>
-<strong>—</strong>
-</div>
-<div class="level target">
-<small>TP2 – الهدف الثاني</small>
-<strong>—</strong>
-</div>
-<div class="level target">
-<small>TP3 – الهدف الثالث</small>
-<strong>—</strong>
-</div>
-<div class="level">
-<small>قوة الشروط</small>
-<strong>—</strong>
-</div>
+<div class="level entry"><small>ENTRY – سعر الدخول</small><strong>—</strong></div>
+<div class="level stop"><small>SL – وقف الخسارة</small><strong>—</strong></div>
+<div class="level target"><small>TP1 – الهدف الأول</small><strong>—</strong></div>
+<div class="level target"><small>TP2 – الهدف الثاني</small><strong>—</strong></div>
+<div class="level target"><small>TP3 – الهدف الثالث</small><strong>—</strong></div>
+<div class="level"><small>قوة الشروط</small><strong>—</strong></div>
 </div>
 
 <hr>
-<h3>تقييم السيناريو</h3>
-<div class="row"><span>توافق الفريمات</span><strong>بانتظار التحليل</strong></div>
+<div class="row"><span>توافق الفريمات</span><strong>بانتظار البيانات</strong></div>
 <div class="row"><span>وقت الإصدار</span><strong>—</strong></div>
 <div class="row"><span>الصلاحية القصوى</span><strong>4 ساعات</strong></div>
-<div class="row"><span>حالة السيناريو</span><span class="pill gold">بانتظار البيانات</span></div>
+<div class="row"><span>الحالة</span><span class="pill gold">بانتظار البيانات</span></div>
 
 <hr>
-<div class="note">هذه بطاقة توضيحية للحقول المطلوبة وليست فرصة تداول حقيقية.</div>
+<div class="note">لا توجد أسعار أو مستويات فعلية في الوقت الحالي.</div>
 </div>
 
 <div class="card">
-<h3>الفرص النشطة</h3>
-<div class="empty">
-لا توجد فرص تعليمية نشطة حالياً.<br>
-ستظهر السيناريوهات هنا بعد توفر البيانات ومحرك التحليل.
-</div>
+<h3>قائمة الفرص النشطة</h3>
+<div class="empty">لا توجد سيناريوهات تعليمية نشطة.</div>
 </div>
 </section>
 
+<!-- WHY -->
+<section id="why">
+<h2>WHY THIS SCENARIO?</h2>
+<p class="muted">مركز تفسير أسباب التقييم والتحليل.</p>
+
+<div class="note">
+يشرح هذا القسم المعايير التي يجب أن يستند إليها أي تقييم، ولا يصدر حكماً على السوق دون بيانات.
+</div>
+
+<div class="card">
+<h3>1. اتجاه السوق – MARKET TREND</h3>
+<div class="reason">
+<div class="row"><strong>الاتجاه العام</strong><span class="pill gold">غير محدد</span></div>
+<p>يتطلب تحديد الاتجاه بيانات سعرية متتابعة ومقارنة القمم والقيعان.</p>
+<p>سبب عدم التقييم: لا توجد بيانات سوق متصلة.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>2. قوة الاتجاه – TREND STRENGTH</h3>
+<div class="reason">
+<div class="row"><strong>قوة الحركة</strong><span class="pill gold">غير محددة</span></div>
+<p>تُدرس قوة الاتجاه من خلال استمرارية الحركة والزخم والتذبذب.</p>
+<p>سبب عدم التقييم: لا توجد بيانات كافية.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>3. توافق الأطر الزمنية – TIMEFRAME ALIGNMENT</h3>
+<table>
+<tr><th>الإطار</th><th>حالة التقييم</th></tr>
+<tr><td>M1</td><td>غير متاح</td></tr>
+<tr><td>M5</td><td>غير متاح</td></tr>
+<tr><td>M15</td><td>غير متاح</td></tr>
+<tr><td>M30</td><td>غير متاح</td></tr>
+<tr><td>H1</td><td>غير متاح</td></tr>
+<tr><td>H4</td><td>غير متاح</td></tr>
+<tr><td>D1</td><td>غير متاح</td></tr>
+</table>
+<p class="muted">تتم المقارنة بين الأطر عند توفر البيانات لكل إطار.</p>
+</div>
+
+<div class="card">
+<h3>4. الدعم والمقاومة – SUPPORT & RESISTANCE</h3>
+<div class="reason">
+<strong>مناطق الدعم</strong>
+<p>لم يتم تحديد مناطق دعم؛ يلزم توفر بيانات الشموع.</p>
+</div>
+<div class="reason">
+<strong>مناطق المقاومة</strong>
+<p>لم يتم تحديد مناطق مقاومة؛ يلزم توفر بيانات الشموع.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>5. الزخم – MOMENTUM</h3>
+<div class="reason">
+<div class="row"><strong>حالة الزخم</strong><span class="pill gold">غير متاحة</span></div>
+<p>يتطلب تقييم الزخم بيانات سعرية ومؤشرات مناسبة.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>6. حالة الشروط – CONDITIONS CHECK</h3>
+<table>
+<tr><th>الشرط</th><th>النتيجة</th></tr>
+<tr><td>اتجاه السوق</td><td>غير مفحوص</td></tr>
+<tr><td>قوة الاتجاه</td><td>غير مفحوصة</td></tr>
+<tr><td>توافق الفريمات</td><td>غير مفحوص</td></tr>
+<tr><td>الدعم والمقاومة</td><td>غير مفحوصة</td></tr>
+<tr><td>الزخم</td><td>غير مفحوص</td></tr>
+</table>
+<div class="note">لا يمكن اعتبار أي شرط متحققاً أو غير متحقق دون بيانات قابلة للفحص.</div>
+</div>
+
+<div class="card">
+<h3>7. لماذا تغيّر التقييم؟</h3>
+<div class="empty">لا توجد تغييرات مسجلة حتى الآن.</div>
+</div>
+</section>
+
+<!-- ANALYSIS -->
 <section id="analysis">
 <h2>مركز التحليل</h2>
 <div class="card">
@@ -207,6 +301,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <option>EURUSD</option>
 <option>GBPUSD</option>
 </select>
+
 <label>الإطار الزمني</label>
 <select id="frame">
 <option>M1 – دقيقة</option>
@@ -217,35 +312,29 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <option>H4 – أربع ساعات</option>
 <option>D1 – يومي</option>
 </select>
-<button class="action" onclick="checkAnalysis()">فحص حالة الاتصال</button>
+
+<button class="action" onclick="checkAnalysis()">فحص حالة البيانات</button>
 <div id="result" class="note">بانتظار الفحص.</div>
 </div>
+
 <div class="card">
-<h3>مقارنة الأطر الزمنية</h3>
-<table>
-<tr><th>الفريم</th><th>حالة البيانات</th></tr>
-<tr><td>M1</td><td>غير متصل</td></tr>
-<tr><td>M5</td><td>غير متصل</td></tr>
-<tr><td>M15</td><td>غير متصل</td></tr>
-<tr><td>M30</td><td>غير متصل</td></tr>
-<tr><td>H1</td><td>غير متصل</td></tr>
-<tr><td>H4</td><td>غير متصل</td></tr>
-<tr><td>D1</td><td>غير متصل</td></tr>
-</table>
+<h3>منهجية التحليل</h3>
+<p>اتجاه السوق ← قوة الاتجاه ← توافق الفريمات ← الدعم والمقاومة ← الزخم ← تفسير النتيجة.</p>
 </div>
 </section>
 
+<!-- CHART -->
 <section id="chart">
-<h2>الشارت</h2>
+<h2>الشارت والتحليل البصري</h2>
 <div class="card">
-<h3>منطقة الشموع والمؤشرات</h3>
 <div class="empty" style="min-height:190px">
 الشارت غير متصل بمصدر بيانات.<br>
-سيتم إضافة الشموع والمؤشرات عند ربط المصدر.
+ستُضاف الشموع والمؤشرات بعد الربط.
 </div>
 </div>
 </section>
 
+<!-- ALERTS -->
 <section id="alerts">
 <h2>إعدادات التنبيهات</h2>
 <div class="card">
@@ -254,52 +343,56 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <div class="row"><span>قوة الشروط</span><strong>High</strong></div><hr>
 <div class="row"><span>الحد الأقصى للصلاحية</span><strong>4 ساعات</strong></div><hr>
 <div class="row"><span>محتوى التنبيه</span><strong>Entry / SL / TP1 / TP2 / TP3</strong></div>
-<div class="note">إرسال التنبيهات الفعلية غير مفعّل في هذه النسخة.</div>
+<div class="note">الإشعارات الفعلية غير مفعلة.</div>
 </div>
 </section>
 
+<!-- HISTORY -->
 <section id="history">
-<h2>سجل السيناريوهات</h2>
+<h2>السجل التاريخي</h2>
 <div class="card">
 <table>
-<tr><th>الأصل</th><th>الحالة</th><th>النتيجة</th></tr>
+<tr><th>السيناريو</th><th>الحالة</th><th>النتيجة</th></tr>
 <tr><td colspan="3" class="muted">لا توجد سجلات حالياً.</td></tr>
 </table>
-<p class="muted">سيحتفظ النظام مستقبلاً بالسيناريوهات الملغاة والمنتهية ونتائج المحاكاة دون حذفها من التاريخ.</p>
+<p class="muted">سيتم الاحتفاظ بسجل تغيّرات التقييم والسيناريوهات الملغاة والمنتهية ونتائج المحاكاة.</p>
 </div>
 </section>
 
+<!-- SETTINGS -->
 <section id="settings">
 <h2>إعدادات النظام</h2>
 <div class="card">
 <div class="row"><span>تحليل متعدد الأطر</span><strong>معتمد تصميمياً</strong></div><hr>
 <div class="row"><span>فريم الدقيقة</span><strong>معتمد تصميمياً</strong></div><hr>
-<div class="row"><span>مصادر البيانات</span><strong>Dual</strong></div><hr>
-<div class="row"><span>أقصى صلاحية</span><strong>4 ساعات</strong></div><hr>
-<div class="row"><span>إلغاء السيناريو</span><strong>عند بطلان الشروط</strong></div><hr>
-<div class="row"><span>تجديد السيناريو</span><strong>بعد إعادة تقييم كاملة</strong></div>
+<div class="row"><span>مصادر البيانات</span><strong>Dual – مستقبلاً</strong></div><hr>
+<div class="row"><span>الصلاحية القصوى</span><strong>4 ساعات</strong></div><hr>
+<div class="row"><span>إعادة التقييم</span><strong>مستمرة عند توفر البيانات</strong></div><hr>
+<div class="row"><span>تجديد السيناريو</span><strong>بعد إعادة تقييم كاملة</strong></div><hr>
+<div class="row"><span>تفسير السيناريو</span><strong>WHY THIS SCENARIO</strong></div>
 </div>
 </section>
 
 </div>
 
 <footer>
-TRADER SKILL V3.0<br>
-منصة تعليمية للمحاكاة والتحليل
+TRADER SKILL V4.0<br>
+Educational Analysis & Simulation
 </footer>
 
 <script>
 function openTab(id,btn){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-btn.classList.add('active');
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
 }
 function checkAnalysis(){
-let a=document.getElementById('asset').value;
-let f=document.getElementById('frame').value;
-document.getElementById('result').textContent=
-'تم فحص '+a+' على '+f+'. بيانات السوق غير متصلة، لذلك لا يمكن حساب مستويات السيناريو.';
+ const asset=document.getElementById('asset').value;
+ const frame=document.getElementById('frame').value;
+ document.getElementById('result').textContent=
+ 'تم فحص إعدادات '+asset+' على '+frame+
+ '. لا توجد بيانات سوق متصلة، لذلك لم يتم إصدار تقييم أو سيناريو.';
 }
 </script>
 </body>
