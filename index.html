@@ -1,86 +1,297 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
-<title>TRADER SKILL</title>
+<title>TRADER SKILL V2</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;background:#080d18;color:#fff;
- font-family:Arial,sans-serif;padding:18px;
+ font-family:Arial,sans-serif;padding:14px;
 }
-header{text-align:center;padding:20px 0}
+header{text-align:center;padding:18px 0}
 h1{font-size:29px;letter-spacing:2px;margin:5px}
-.sub{color:#e2e8f0;font-size:13px}
+.sub{color:#e2e8f0;font-size:13px;margin:6px}
 .card{
  background:#121c2d;border:1px solid #64748b;
- border-radius:14px;padding:17px;margin:14px 0;
+ border-radius:14px;padding:16px;margin:13px 0;
 }
-h2{font-size:18px;color:#fff;margin:0 0 14px}
-.row{display:flex;justify-content:space-between;
- padding:11px 0;border-bottom:1px solid #475569}
+h2{font-size:18px;color:#fff;margin:0 0 15px}
+h3{font-size:15px;color:#fff;margin:12px 0}
+.row{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:12px 0;border-bottom:1px solid #475569;
+ font-size:14px
+}
 .row:last-child{border:0}
 .value{color:#fff;font-weight:bold}
-.status{color:#facc15}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-nav button{
- background:#1e293b;color:white;border:1px solid #94a3b8;
- border-radius:9px;padding:13px 4px;font-size:13px;
+.muted{color:#cbd5e1;font-size:13px;line-height:1.8}
+.status{color:#facc15;font-weight:bold}
+.green{color:#4ade80}
+.blue{color:#7dd3fc}
+.yellow{color:#facc15}
+.red{color:#f87171}
+nav{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px
+}
+button,select,input{
+ font-family:Arial,sans-serif;font-size:14px
+}
+nav button,.action{
+ background:#1e293b;color:#fff;border:1px solid #94a3b8;
+ border-radius:9px;padding:13px 5px;cursor:pointer
+}
+nav button.active,.action.primary{
+ background:#075985;border-color:#38bdf8
 }
 button:active{background:#334155}
-footer{text-align:center;color:#e2e8f0;font-size:12px;padding:20px}
+.action{width:100%;margin-top:10px;padding:13px}
+input,select{
+ width:100%;padding:12px;background:#080d18;
+ color:#fff;border:1px solid #64748b;border-radius:8px;
+ margin:7px 0
+}
+label{font-size:13px;color:#e2e8f0}
+.field{margin:12px 0}
+.section{display:none}
+.section.active{display:block}
+.pill{
+ display:inline-block;border:1px solid #64748b;
+ border-radius:20px;padding:6px 10px;margin:3px;
+ color:#e2e8f0;font-size:12px
+}
+.chart{
+ height:180px;border:1px solid #475569;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:15px;background:#0b1424
+}
+.switch{width:auto;accent-color:#0ea5e9}
+.notice{
+ background:#172554;border:1px solid #3b82f6;
+ padding:12px;border-radius:9px;color:#fff;
+ font-size:13px;line-height:1.8
+}
+footer{text-align:center;color:#cbd5e1;font-size:12px;padding:22px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>TRADER SKILL</h1>
 <div class="sub">SMART MARKET ANALYSIS</div>
-<div class="sub">منصة تحليل الذهب XAUUSD</div>
+<div class="sub">منصة التحليل الفني والتعليم المالي</div>
+<div class="pill">VERSION 2.0</div>
+<div class="pill">DEMO MODE</div>
 </header>
 
 <div class="card">
 <h2>لوحة المعلومات الرئيسية</h2>
-<div class="row"><span>الأصل</span><span class="value">XAUUSD</span></div>
+<div class="row"><span>الأصل المحدد</span><span class="value">XAUUSD</span></div>
 <div class="row"><span>حالة النظام</span><span class="status">وضع تجريبي</span></div>
-<div class="row"><span>مصادر البيانات</span><span class="value">غير متصلة</span></div>
-<div class="row"><span>آخر تحديث</span><span class="value">بانتظار البيانات</span></div>
+<div class="row"><span>مصادر البيانات</span><span class="yellow">غير متصلة</span></div>
+<div class="row"><span>محرك التحليل</span><span class="yellow">بانتظار الربط</span></div>
+<div class="row"><span>آخر تحديث</span><span class="value">لم يتم الاتصال</span></div>
 </div>
 
 <div class="card">
-<h2>الأطر الزمنية</h2>
-<div class="row"><span>M1 / M5 / M15</span><span class="value">متاح للتصميم</span></div>
-<div class="row"><span>M30 / H1</span><span class="value">متاح للتصميم</span></div>
-<div class="row"><span>H4 / D1</span><span class="value">متاح للتصميم</span></div>
-</div>
-
-<div class="card">
-<h2>أقسام النظام</h2>
+<h2>التنقل بين الأقسام</h2>
 <nav>
-<button onclick="showSection('التحليل')">التحليل</button>
-<button onclick="showSection('الشارت')">الشارت</button>
-<button onclick="showSection('التنبيهات')">التنبيهات</button>
-<button onclick="showSection('الأخبار')">الأخبار</button>
-<button onclick="showSection('التقارير')">التقارير</button>
-<button onclick="showSection('الإعدادات')">الإعدادات</button>
+<button class="active" onclick="showSection('home',this)">الرئيسية</button>
+<button onclick="showSection('analysis',this)">التحليل</button>
+<button onclick="showSection('chart',this)">الشارت</button>
+<button onclick="showSection('alerts',this)">التنبيهات</button>
+<button onclick="showSection('news',this)">الأخبار</button>
+<button onclick="showSection('reports',this)">التقارير</button>
+<button onclick="showSection('settings',this)">الإعدادات</button>
 </nav>
 </div>
 
-<div class="card" id="section">
+<div id="home" class="section active">
+<div class="card">
 <h2>مرحباً بك في TRADER SKILL</h2>
-<p>هذه النسخة الأولية للواجهة. لم يتم ربط بيانات السوق أو محرك التحليل بعد.</p>
+<p class="muted">
+منصة تعليمية للتحليل الفني ومقارنة الأطر الزمنية.
+سيتم تطوير النظام تدريجياً وربطه بمصادر بيانات موثوقة.
+</p>
+<div class="notice">
+لا توجد أسعار مباشرة أو نتائج تحليل فعلية في هذه النسخة.
+جميع وظائف السوق ستبقى تجريبية حتى اكتمال الربط والتحقق.
+</div>
+</div>
+<div class="card">
+<h2>الأطر الزمنية</h2>
+<div class="row"><span>M1 / M5 / M15</span><span class="blue">جاهزة للتطوير</span></div>
+<div class="row"><span>M30 / H1</span><span class="blue">جاهزة للتطوير</span></div>
+<div class="row"><span>H4 / D1</span><span class="blue">جاهزة للتطوير</span></div>
+</div>
+</div>
+
+<div id="analysis" class="section">
+<div class="card">
+<h2>مركز التحليل الفني</h2>
+<div class="field">
+<label>اختيار الأصل</label>
+<select id="asset">
+<option>XAUUSD - Gold</option>
+<option>NAS100 - Nasdaq</option>
+<option>EURUSD</option>
+<option>GBPUSD</option>
+</select>
+</div>
+<div class="field">
+<label>الإطار الزمني</label>
+<select id="timeframe">
+<option>M1 - دقيقة</option>
+<option>M5 - خمس دقائق</option>
+<option>M15 - 15 دقيقة</option>
+<option>M30 - 30 دقيقة</option>
+<option>H1 - ساعة</option>
+<option>H4 - أربع ساعات</option>
+<option>D1 - يومي</option>
+</select>
+</div>
+<button class="action primary" onclick="showDemo()">عرض حالة النظام</button>
+<div id="analysisResult" class="notice" style="margin-top:12px">
+بانتظار اختيار الإعدادات. لا توجد بيانات سوق متصلة.
+</div>
+</div>
+<div class="card">
+<h2>عناصر التحليل التي سيغطيها المحرك</h2>
+<div class="row"><span>اتجاه السوق</span><span class="value">قيد التطوير</span></div>
+<div class="row"><span>الدعم والمقاومة</span><span class="value">قيد التطوير</span></div>
+<div class="row"><span>مناطق السيولة</span><span class="value">قيد التطوير</span></div>
+<div class="row"><span>FVG</span><span class="value">قيد التطوير</span></div>
+<div class="row"><span>مقارنة الفريمات</span><span class="value">قيد التطوير</span></div>
+<div class="row"><span>قوة الشروط</span><span class="value">قيد التطوير</span></div>
+</div>
+</div>
+
+<div id="chart" class="section">
+<div class="card">
+<h2>مركز الرسوم البيانية</h2>
+<div class="chart">
+<div>
+<div style="font-size:32px">◫</div>
+<strong>CHART VIEW</strong>
+<p class="muted">سيتم ربط الشارت بمصدر بيانات السوق لاحقاً.</p>
+</div>
+</div>
+<h3>الأطر الزمنية</h3>
+<div>
+<span class="pill">M1</span><span class="pill">M5</span>
+<span class="pill">M15</span><span class="pill">M30</span>
+<span class="pill">H1</span><span class="pill">H4</span>
+<span class="pill">D1</span>
+</div>
+<div class="notice" style="margin-top:12px">
+ميزة عرض التحليل فوق الشموع ستكون قابلة للتشغيل والإيقاف.
+</div>
+</div>
+</div>
+
+<div id="alerts" class="section">
+<div class="card">
+<h2>إعدادات التنبيهات</h2>
+<div class="row">
+<span>طريقة الاستلام</span><span class="value">Both</span>
+</div>
+<div class="row">
+<span>تأكيد الإشارة</span><span class="value">Close</span>
+</div>
+<div class="row">
+<span>قوة الشروط</span><span class="value">High</span>
+</div>
+<div class="row">
+<span>صلاحية السيناريو</span><span class="value">4 ساعات</span>
+</div>
+<div class="row">
+<span>حالة التنبيهات</span><span class="yellow">غير مفعلة</span>
+</div>
+<p class="muted">
+ستظهر في التنبيهات التعليمية تفاصيل السيناريو الافتراضي
+ومستويات الدخول الافتراضية ووقف الخسارة وأهداف الربح،
+دون إرسال أوامر تداول حقيقية.
+</p>
+</div>
+</div>
+
+<div id="news" class="section">
+<div class="card">
+<h2>الأخبار الاقتصادية</h2>
+<div class="notice">
+مصادر الأخبار لم يتم ربطها بعد.
+سيتم لاحقاً إضافة الأخبار الاقتصادية المهمة
+والتقويم الاقتصادي مع وقت النشر والمصدر.
+</div>
+<div class="row"><span>الأخبار</span><span class="yellow">بانتظار الربط</span></div>
+<div class="row"><span>التقويم الاقتصادي</span><span class="yellow">بانتظار الربط</span></div>
+</div>
+</div>
+
+<div id="reports" class="section">
+<div class="card">
+<h2>التقارير وسجل النظام</h2>
+<div class="row"><span>التحليلات المسجلة</span><span class="value">0</span></div>
+<div class="row"><span>التنبيهات المسجلة</span><span class="value">0</span></div>
+<div class="row"><span>مصادر البيانات</span><span class="yellow">غير متصلة</span></div>
+<p class="muted">
+سيتم حفظ سجل التحليلات ونتائج الاختبارات بعد بناء محرك البيانات.
+</p>
+</div>
+</div>
+
+<div id="settings" class="section">
+<div class="card">
+<h2>إعدادات النظام</h2>
+<div class="row">
+<label for="overlay">إظهار التحليل فوق الشموع</label>
+<input class="switch" type="checkbox" id="overlay" checked>
+</div>
+<div class="row">
+<label for="sound">التنبيهات الصوتية</label>
+<input class="switch" type="checkbox" id="sound">
+</div>
+<div class="row">
+<label for="notifications">التنبيهات</label>
+<input class="switch" type="checkbox" id="notifications">
+</div>
+<div class="row">
+<span>وضع النظام</span><span class="value">تعليمي تجريبي</span>
+</div>
+<div class="row">
+<span>مصادر البيانات</span><span class="value">Dual - مخطط لها</span>
+</div>
+</div>
 </div>
 
 <footer>
 TRADER SKILL © 2026<br>
-نسخة تجريبية تعليمية
+Educational Demo Version 2.0
 </footer>
 
 <script>
-function showSection(name){
- document.getElementById('section').innerHTML=
- '<h2>'+name+'</h2><p>هذا القسم قيد التجهيز.</p>';
+function showSection(id,button){
+ document.querySelectorAll('.section').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.remove('active');
+ });
+ if(button)button.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function showDemo(){
+ const asset=document.getElementById('asset').value;
+ const tf=document.getElementById('timeframe').value;
+ document.getElementById('analysisResult').innerHTML=
+ '<strong>حالة طلب التحليل</strong><br>'+
+ 'الأصل المحدد: '+asset+'<br>'+
+ 'الإطار الزمني: '+tf+'<br>'+
+ '<span style="color:#facc15">لا توجد بيانات مباشرة متصلة. لم يتم إنشاء تحليل أو إشارة.</span>';
 }
 </script>
 </body>
