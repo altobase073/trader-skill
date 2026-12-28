@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>TRADER SKILL</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#fff;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{text-align:center;padding:20px 0}
+h1{font-size:29px;letter-spacing:2px;margin:5px}
+.sub{color:#e2e8f0;font-size:13px}
+.card{
+ background:#121c2d;border:1px solid #64748b;
+ border-radius:14px;padding:17px;margin:14px 0;
+}
+h2{font-size:18px;color:#fff;margin:0 0 14px}
+.row{display:flex;justify-content:space-between;
+ padding:11px 0;border-bottom:1px solid #475569}
+.row:last-child{border:0}
+.value{color:#fff;font-weight:bold}
+.status{color:#facc15}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+nav button{
+ background:#1e293b;color:white;border:1px solid #94a3b8;
+ border-radius:9px;padding:13px 4px;font-size:13px;
+}
+button:active{background:#334155}
+footer{text-align:center;color:#e2e8f0;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>TRADER SKILL</h1>
+<div class="sub">SMART MARKET ANALYSIS</div>
+<div class="sub">منصة تحليل الذهب XAUUSD</div>
+</header>
+
+<div class="card">
+<h2>لوحة المعلومات الرئيسية</h2>
+<div class="row"><span>الأصل</span><span class="value">XAUUSD</span></div>
+<div class="row"><span>حالة النظام</span><span class="status">وضع تجريبي</span></div>
+<div class="row"><span>مصادر البيانات</span><span class="value">غير متصلة</span></div>
+<div class="row"><span>آخر تحديث</span><span class="value">بانتظار البيانات</span></div>
+</div>
+
+<div class="card">
+<h2>الأطر الزمنية</h2>
+<div class="row"><span>M1 / M5 / M15</span><span class="value">متاح للتصميم</span></div>
+<div class="row"><span>M30 / H1</span><span class="value">متاح للتصميم</span></div>
+<div class="row"><span>H4 / D1</span><span class="value">متاح للتصميم</span></div>
+</div>
+
+<div class="card">
+<h2>أقسام النظام</h2>
+<nav>
+<button onclick="showSection('التحليل')">التحليل</button>
+<button onclick="showSection('الشارت')">الشارت</button>
+<button onclick="showSection('التنبيهات')">التنبيهات</button>
+<button onclick="showSection('الأخبار')">الأخبار</button>
+<button onclick="showSection('التقارير')">التقارير</button>
+<button onclick="showSection('الإعدادات')">الإعدادات</button>
+</nav>
+</div>
+
+<div class="card" id="section">
+<h2>مرحباً بك في TRADER SKILL</h2>
+<p>هذه النسخة الأولية للواجهة. لم يتم ربط بيانات السوق أو محرك التحليل بعد.</p>
+</div>
+
+<footer>
+TRADER SKILL © 2026<br>
+نسخة تجريبية تعليمية
+</footer>
+
+<script>
+function showSection(name){
+ document.getElementById('section').innerHTML=
+ '<h2>'+name+'</h2><p>هذا القسم قيد التجهيز.</p>';
+}
+</script>
+</body>
+</html>
