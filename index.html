@@ -3,545 +3,787 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>TRADER SKILL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>TRADER SKILL v12</title>
 <style>
-:root {
-  --bg:#080d16; --panel:#111a29; --line:#263449;
-  --text:#f1f5fb; --muted:#9aabc1;
-  --green:#19c995; --red:#ff6175; --gold:#e9bd55;
-  --blue:#54a9ff; --purple:#b18aff;
+:root{
+ --bg:#080d17;--panel:#111a2a;--panel2:#172337;
+ --line:#26364d;--text:#f2f5fa;--muted:#9eacc0;
+ --gold:#f4c45e;--green:#24a653;--red:#d83b49;
+ --blue:#69aaff;--purple:#b68cff;--orange:#e9b65b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif}
-header{padding:17px 15px 12px;border-bottom:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:800;letter-spacing:1px}
-.logo span{color:var(--gold)}
-button,select{background:#192438;color:white;border:1px solid #30415a;
-  border-radius:9px;padding:9px 11px;font-size:13px}
-button:active{opacity:.7}
-main{padding:12px;max-width:950px;margin:auto}
-.panel{background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;padding:13px;margin-bottom:12px}
-.price-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.symbol{font-size:18px;font-weight:bold}
-.price{font-size:25px;font-weight:bold;color:var(--gold);direction:ltr}
-.small{font-size:12px;color:var(--muted);margin-top:5px}
-.status{font-size:12px;color:var(--muted)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:var(--gold);margin-left:5px}
-.toolbar{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
-.toolbar button{white-space:nowrap}
-.toolbar button.active{background:#35465f;border-color:var(--gold);color:var(--gold)}
-.chart-wrap{position:relative;width:100%;height:390px;touch-action:none}
-canvas{width:100%;height:100%;display:block}
-.hint{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
-.section-title{font-weight:bold;font-size:15px;margin-bottom:12px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
-.legend span{display:flex;align-items:center;gap:5px}
-.swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.stat{background:#0c1421;padding:11px;border-radius:9px}
-.stat label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
-.stat strong{font-size:15px;direction:ltr;display:block}
-.description{font-size:13px;color:#c2cede;line-height:1.8}
-.level{display:flex;justify-content:space-between;gap:10px;
-  border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
-.level:last-child{border:0}
-.level b{direction:ltr}
-.toggle-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:#dce5f1}
-input[type=checkbox]{accent-color:var(--gold);width:17px;height:17px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
-#message{color:var(--gold);font-size:12px;line-height:1.6}
-@media(max-width:420px){.chart-wrap{height:330px}.price{font-size:22px}}
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:21px;margin:0;color:var(--gold)}
+.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.pill{background:#1b2b40;padding:7px 10px;border-radius:20px;font-size:11px;color:var(--green)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.price{font-size:27px;font-weight:800;color:var(--gold);direction:ltr;text-align:right}
+.meta{font-size:11px;color:var(--muted);line-height:1.8}
+button,select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px}
+button.active{border-color:var(--gold);color:var(--gold);background:#302b20}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.tf{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.tf button{padding:9px 2px}
+.chartwrap{position:relative;width:100%;height:470px;background:#080f1d;border:1px solid #26364d;border-radius:10px;overflow:hidden;touch-action:none}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.section-title{font-size:14px;font-weight:700;margin:0 0 10px}
+.levelmode{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.targets{border-radius:12px;padding:12px;margin-top:8px}
+.upper{background:#176638}.lower{background:#a62932}.middle{background:#a87513}
+.target-title{font-size:13px;font-weight:800;margin-bottom:9px;color:white}
+.target-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 2px;color:white;font-size:13px;font-weight:700}
+.target-row+.target-row{border-top:1px solid #ffffff35}
+.target-value{direction:ltr;font-weight:800;font-size:15px}
+.current-value{font-size:23px;color:white;font-weight:900;direction:ltr}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.stat{background:var(--panel2);border-radius:9px;padding:10px}
+.stat b{display:block;font-size:15px;direction:ltr}
+.stat span{font-size:10px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tool{display:flex;align-items:center;gap:7px;background:var(--panel2);padding:9px;border-radius:9px;font-size:12px}
+.tool input{accent-color:var(--gold)}
+.legend{font-size:11px;color:var(--muted);line-height:2}
+.note{font-size:10px;color:var(--muted);line-height:1.7}
+footer{text-align:center;color:#718098;font-size:10px;padding:12px}
+@media(max-width:380px){.chartwrap{height:410px}}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="top">
-    <div class="logo">TRADER <span>SKILL</span></div>
-    <button id="languageBtn">English</button>
-  </div>
-  <div class="small" id="subtitle">منصة عرض وتحليل بيانات الذهب</div>
+ <div>
+  <h1>TRADER SKILL</h1>
+  <div class="sub">XAUUSD · Historical Analysis Viewer · v12</div>
+ </div>
+ <div class="pill" id="connection">جاري الاتصال...</div>
 </header>
 
-<main>
-  <section class="panel">
-    <div class="price-row">
-      <div>
-        <div class="symbol">XAUUSD <span style="color:var(--gold)">●</span></div>
-        <div class="small" id="marketName">الذهب مقابل الدولار الأمريكي</div>
-      </div>
-      <div style="text-align:left">
-        <div class="price" id="lastPrice">—</div>
-        <div class="status" id="connection"><span class="dot"></span>بانتظار البيانات</div>
-      </div>
-    </div>
-    <div class="small" id="updated">آخر تحديث: —</div>
-  </section>
+<section class="panel">
+ <div class="price" id="currentPrice">--</div>
+ <div class="meta">
+  الرمز: XAUUSD · المصدر: BiQuote<br>
+  تاريخ التحليل: <span id="analysisDate">--</span><br>
+  آخر تحديث: <span id="updatedAt">--</span><br>
+  آخر شمعة: <span id="lastCandle">--</span> · عدد الشموع: <span id="barCount">0</span><br>
+  <span id="sourceStatus">بانتظار البيانات</span>
+ </div>
+ <div class="controls">
+  <button id="refreshBtn">تحديث الآن</button>
+  <button id="resetView">إعادة ضبط الشارت</button>
+ </div>
+</section>
 
-  <section class="panel">
-    <div class="toolbar" id="timeframes">
-      <button data-tf="1m">1m</button>
-      <button data-tf="5m">5m</button>
-      <button data-tf="15m" class="active">15m</button>
-      <button data-tf="30m">30m</button>
-      <button data-tf="1h">1H</button>
-      <button data-tf="4h">4H</button>
-      <button data-tf="1d">1D</button>
-    </div>
-    <div class="chart-wrap"><canvas id="chart"></canvas></div>
-    <div class="hint" id="chartHint">اسحب للتحريك، واستخدم إصبعين للتكبير والتصغير، واضغط على شمعة لعرض بياناتها.</div>
-    <div id="message"></div>
-  </section>
+<section class="panel">
+ <div class="tf" id="timeframes">
+  <button data-tf="1m">1m</button>
+  <button data-tf="5m">5m</button>
+  <button data-tf="15m" class="active">15m</button>
+  <button data-tf="30m">30m</button>
+  <button data-tf="1h">1h</button>
+  <button data-tf="4h">4h</button>
+ </div>
+ <div class="controls">
+  <button id="lineMode">＋ وضع الخط اليدوي</button>
+  <button id="deleteLine">حذف الخط اليدوي</button>
+  <button id="resetZoom">إظهار آخر الشموع</button>
+ </div>
+ <div class="chartwrap"><canvas id="chart"></canvas></div>
+ <div class="note">
+  اسحب بإصبع واحد لتحريك الشارت. استخدم إصبعين للتكبير والتصغير.
+  فعّل الخط اليدوي ثم اضغط على الشارت لوضعه، واسحب مقبضه لتحريكه.
+ </div>
+</section>
 
-  <section class="panel">
-    <div class="section-title" id="candleTitle">بيانات الشمعة المحددة</div>
-    <div class="grid">
-      <div class="stat"><label>الافتتاح O</label><strong id="o">—</strong></div>
-      <div class="stat"><label>الأعلى H</label><strong id="h">—</strong></div>
-      <div class="stat"><label>الأدنى L</label><strong id="l">—</strong></div>
-      <div class="stat"><label>الإغلاق C</label><strong id="c">—</strong></div>
-    </div>
-    <div class="small" id="candleTime">وقت الشمعة: —</div>
-  </section>
+<section class="panel">
+ <h2 class="section-title">المراجع السعرية التاريخية</h2>
+ <div class="levelmode">
+  <span class="meta">نطاق التحليل:</span>
+  <span class="pill" style="color:#f4c45e">اليوم الحالي + اليوم السابق عند الحاجة</span>
+  <button id="refreshLevels">تحديث المراجع</button>
+ </div>
+ <div class="note" id="levelWindow">يتم تحديد النطاق حسب توقيت الأردن.</div>
 
-  <section class="panel">
-    <div class="section-title" id="toolsTitle">طبقات العرض</div>
-    <div class="toggle-list">
-      <label class="toggle"><input type="checkbox" id="maToggle" checked> المتوسط المتحرك</label>
-      <label class="toggle"><input type="checkbox" id="swingToggle" checked> القمم والقيعان</label>
-      <label class="toggle"><input type="checkbox" id="rangeToggle" checked> نطاق البيانات</label>
-    </div>
-  </section>
+ <div class="targets upper">
+  <div class="target-title">🟢 المراجع العلوية</div>
+  <div id="upperLevels"><div class="note">بانتظار البيانات...</div></div>
+ </div>
 
-  <section class="panel">
-    <div class="section-title" id="historyTitle">معلومات تاريخية من البيانات</div>
-    <div class="grid">
-      <div class="stat"><label>أعلى سعر ضمن البيانات المحملة</label><strong id="periodHigh">—</strong></div>
-      <div class="stat"><label>أدنى سعر ضمن البيانات المحملة</label><strong id="periodLow">—</strong></div>
-      <div class="stat"><label>عدد الشموع المحملة</label><strong id="candleCount">—</strong></div>
-      <div class="stat"><label>متوسط متحرك 20 شمعة</label><strong id="maValue">—</strong></div>
-    </div>
-    <div class="section-title" style="margin-top:15px" id="levelsTitle">مستويات تاريخية بارزة</div>
-    <div id="levels">
-      <div class="description">بانتظار تحميل بيانات كافية.</div>
-    </div>
-    <p class="description" id="historyNote">
-      هذه المستويات وصف لمواضع قمم وقيعان سابقة ضمن البيانات المحملة، وليست توقعات أو ضماناً لتكرار حركة السعر.
-    </p>
-  </section>
+ <div class="targets middle">
+  <div class="target-title">🟡 السعر المرجعي الحالي</div>
+  <div class="current-value" id="middlePrice">--</div>
+  <div class="note" style="color:#fff2c2">آخر إغلاق مستلم من الفريم المفتوح</div>
+ </div>
 
-  <section class="panel">
-    <div class="section-title" id="legendTitle">مفتاح الألوان</div>
-    <div class="legend">
-      <span><i class="swatch" style="background:var(--green)"></i> شمعة صاعدة</span>
-      <span><i class="swatch" style="background:var(--red)"></i> شمعة هابطة</span>
-      <span><i class="swatch" style="background:var(--gold)"></i> المتوسط المتحرك</span>
-      <span><i class="swatch" style="background:var(--blue)"></i> قمة تاريخية</span>
-      <span><i class="swatch" style="background:var(--purple)"></i> قاع تاريخي</span>
-    </div>
-  </section>
-</main>
+ <div class="targets lower">
+  <div class="target-title">🔴 المراجع السفلية</div>
+  <div id="lowerLevels"><div class="note">بانتظار البيانات...</div></div>
+ </div>
 
-<footer>TRADER SKILL — عرض تعليمي للبيانات، دون تنفيذ صفقات.</footer>
+ <div class="note" style="margin-top:9px">
+  كل مرجع يعرض الفريم ووقت تكوّنه ومصدره الزمني.
+  لا تمثل هذه المستويات توقعات أو احتمالات مستقبلية.
+ </div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">ملخص بيانات الشارت</h2>
+ <div class="statgrid">
+  <div class="stat"><b id="statHigh">--</b><span>أعلى سعر في الشموع المعروضة</span></div>
+  <div class="stat"><b id="statLow">--</b><span>أدنى سعر في الشموع المعروضة</span></div>
+  <div class="stat"><b id="statMA">--</b><span>المتوسط المتحرك MA20</span></div>
+  <div class="stat"><b id="statBars">--</b><span>عدد الشموع</span></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">أدوات الشارت</h2>
+ <div class="tools">
+  <label class="tool"><input type="checkbox" id="showFVG"> Fair Value Gap</label>
+  <label class="tool"><input type="checkbox" id="showFib"> Fibonacci</label>
+  <label class="tool"><input type="checkbox" id="showSR" checked> المراجع التاريخية</label>
+  <label class="tool"><input type="checkbox" id="showSwing"> Swing High / Low</label>
+  <label class="tool"><input type="checkbox" id="showSweep"> Liquidity Sweep</label>
+  <label class="tool"><input type="checkbox" id="showMA"> Moving Average</label>
+ </div>
+ <h3 class="section-title" style="margin-top:14px">مفتاح الألوان</h3>
+ <div class="legend">
+  <span style="color:#32cf91">●</span> أخضر: شمعة صاعدة / مراجع علوية<br>
+  <span style="color:#ff6678">●</span> أحمر: شمعة هابطة / مراجع سفلية<br>
+  <span style="color:#f4c45e">●</span> ذهبي: السعر الحالي<br>
+  <span style="color:#69aaff">●</span> أزرق: MA20<br>
+  <span style="color:#b68cff">●</span> بنفسجي: FVG<br>
+  <span style="color:#e9b65b">●</span> برتقالي: Fibonacci
+ </div>
+</section>
+
+<footer>TRADER SKILL · بيانات تاريخية وأدوات وصفية · لا ينفذ أوامر تداول</footer>
 
 <script>
-(() => {
 "use strict";
 
-const API = "https://biquote.io/api/XAUUSD/ohlc";
-const REFRESH_MS = 30000;
-const $ = id => document.getElementById(id);
+const API="https://biquote.io/api/XAUUSD/ohlc?interval=TF&limit=3000";
+const FRAMES=["1m","5m","15m","30m","1h","4h"];
+const TZ="Asia/Amman";
+const MIN_LEVEL_DISTANCE=8;
+const $=id=>document.getElementById(id);
+const canvas=$("chart"),ctx=canvas.getContext("2d");
 
-let tf = "15m";
-let candles = [];
-let selected = -1;
-let offset = 0;
-let zoom = 1;
-let language = "ar";
-let busy = false;
-let lastFetch = 0;
+let currentTF="15m",data=[],frameData={};
+let lastPrice=null,lastSuccess=null,manualPrice=null,lineMode=false;
+let view={start:0,count:90,priceShift:0,priceScale:1,follow:true};
+let pointers=new Map(),gesture=null,pinchStart=null;
+let draggingManual=false,refreshBusy=false,levelFetchBusy=false;
+let lastDrawGeometry=null,levelCache={};
 
-const canvas = $("chart");
-const ctx = canvas.getContext("2d");
+const fmt=n=>Number.isFinite(n)?n.toFixed(3):"--";
 
-const translations = {
-  en: {
-    subtitle:"Gold market data viewer",
-    marketName:"Gold versus US Dollar",
-    pending:"Waiting for data",
-    updated:"Last update: ",
-    hint:"Drag to pan, pinch to zoom, tap a candle to inspect it.",
-    candleTitle:"Selected candle",
-    toolsTitle:"Chart layers",
-    historyTitle:"Historical data information",
-    high:"Highest price in loaded data",
-    low:"Lowest price in loaded data",
-    count:"Loaded candles",
-    ma:"20-candle moving average",
-    levelsTitle:"Historical swing points",
-    historyNote:"These are descriptions of previous highs and lows in the loaded data. They are not forecasts or guarantees of future price movement.",
-    legendTitle:"Color legend",
-    error:"Could not load data. Check your connection or the data source.",
-    loading:"Loading data...",
-    connected:"Data received",
-    noData:"No valid candle data was found."
-  },
-  ar: {
-    subtitle:"منصة عرض وتحليل بيانات الذهب",
-    marketName:"الذهب مقابل الدولار الأمريكي",
-    pending:"بانتظار البيانات",
-    updated:"آخر تحديث: ",
-    hint:"اسحب للتحريك، واستخدم إصبعين للتكبير والتصغير، واضغط على شمعة لعرض بياناتها.",
-    candleTitle:"بيانات الشمعة المحددة",
-    toolsTitle:"طبقات العرض",
-    historyTitle:"معلومات تاريخية من البيانات",
-    high:"أعلى سعر ضمن البيانات المحملة",
-    low:"أدنى سعر ضمن البيانات المحملة",
-    count:"عدد الشموع المحملة",
-    ma:"متوسط متحرك 20 شمعة",
-    levelsTitle:"مستويات تاريخية بارزة",
-    historyNote:"هذه المستويات وصف لمواضع قمم وقيعان سابقة ضمن البيانات المحملة، وليست توقعات أو ضماناً لتكرار حركة السعر.",
-    legendTitle:"مفتاح الألوان",
-    error:"تعذر جلب البيانات. تحقق من الاتصال أو مصدر البيانات.",
-    loading:"جاري تحميل البيانات...",
-    connected:"تم استلام البيانات",
-    noData:"لم يتم العثور على شموع صالحة."
+function jordanParts(date){
+ const parts=new Intl.DateTimeFormat("en-CA",{
+  timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"
+ }).formatToParts(date);
+ const o={};parts.forEach(p=>o[p.type]=p.value);
+ return{year:+o.year,month:+o.month,day:+o.day,key:o.year+"-"+o.month+"-"+o.day};
+}
+
+function jordanDayStart(date){
+ const p=jordanParts(date);
+ // Jordan is UTC+3 for the current date.
+ return Date.UTC(p.year,p.month-1,p.day)-3*60*60*1000;
+}
+
+function dayKey(timestamp){
+ return jordanParts(new Date(timestamp)).key;
+}
+
+function jordanTime(timestamp){
+ if(!timestamp)return"--";
+ return new Intl.DateTimeFormat("en-GB",{
+  timeZone:TZ,day:"2-digit",month:"2-digit",
+  hour:"2-digit",minute:"2-digit",hour12:false
+ }).format(new Date(timestamp));
+}
+
+function jordanDate(timestamp){
+ return new Intl.DateTimeFormat("en-GB",{
+  timeZone:TZ,weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"
+ }).format(new Date(timestamp));
+}
+
+function normalize(payload){
+ const raw=Array.isArray(payload)?payload:
+  payload?.bars||payload?.candles||payload?.points||payload?.data||[];
+ if(!Array.isArray(raw))return[];
+ const out=raw.map(x=>{
+  const time=x.openTime??x.time??x.t??x.timestamp??x.date;
+  const stamp=typeof time==="number"?(time<1e12?time*1000:time):Date.parse(time);
+  const o=Number(x.open??x.o),h=Number(x.high??x.h);
+  const l=Number(x.low??x.l),c=Number(x.close??x.c);
+  if(!Number.isFinite(stamp)||![o,h,l,c].every(Number.isFinite))return null;
+  return{time:stamp,open:o,high:h,low:l,close:c,
+   volume:Number(x.volume??x.tickVolume??0)};
+ }).filter(Boolean);
+ out.sort((a,b)=>a.time-b.time);
+ const unique=new Map();
+ out.forEach(b=>unique.set(b.time,b));
+ return[...unique.values()];
+}
+
+async function fetchFrame(tf){
+ const response=await fetch(API.replace("TF",encodeURIComponent(tf)),{cache:"no-store"});
+ if(!response.ok)throw new Error("HTTP "+response.status);
+ const bars=normalize(await response.json());
+ if(!bars.length)throw new Error("لا توجد شموع صالحة");
+ return bars;
+}
+
+function updateHeader(){
+ $("currentPrice").textContent=lastPrice==null?"--":fmt(lastPrice);
+ $("middlePrice").textContent=lastPrice==null?"--":fmt(lastPrice);
+ $("updatedAt").textContent=lastSuccess?jordanTime(lastSuccess):"--";
+ $("lastCandle").textContent=data.length?jordanTime(data[data.length-1].time):"--";
+ $("barCount").textContent=data.length;
+ $("statBars").textContent=data.length;
+ const now=Date.now();
+ const todayStart=jordanDayStart(now);
+ const yesterdayStart=todayStart-86400000;
+ $("analysisDate").textContent=jordanDate(now);
+ $("levelWindow").textContent=
+  "النطاق الزمني: "+jordanTime(yesterdayStart)+" (اليوم السابق) إلى آخر شمعة اليوم بتوقيت الأردن. "+
+  "الأولوية لليوم الحالي.";
+}
+
+async function loadMain(){
+ if(refreshBusy)return;
+ refreshBusy=true;
+ $("sourceStatus").textContent="جارٍ جلب البيانات...";
+ try{
+  const bars=await fetchFrame(currentTF);
+  const oldLength=data.length,wasFollowing=view.follow,oldStart=view.start;
+  data=bars;frameData[currentTF]=bars;
+  lastPrice=bars[bars.length-1].close;
+  lastSuccess=Date.now();
+  if(wasFollowing){view.follow=true;}
+  else{
+   view.start=clamp(oldStart+bars.length-oldLength,0,Math.max(0,bars.length-view.count));
   }
-};
-
-function tr(key){ return translations[language][key] || key; }
-
-function setStatus(message, good=false){
-  $("connection").innerHTML =
-    `<span class="dot" style="background:${good ? "var(--green)" : "var(--gold)"}"></span>${message}`;
+  $("connection").textContent="متصل";
+  $("connection").style.color="var(--green)";
+  $("sourceStatus").textContent="تم استلام البيانات · BiQuote";
+  updateHeader();updateStats();draw();
+ }catch(err){
+  $("connection").textContent="تعذّر التحديث";
+  $("connection").style.color="var(--red)";
+  $("sourceStatus").textContent="تعذّر جلب بيانات جديدة؛ تم الاحتفاظ بآخر بيانات ناجحة.";
+ }finally{refreshBusy=false;}
 }
 
-function normalize(raw){
-  let arr = Array.isArray(raw) ? raw :
-    raw?.points || raw?.data || raw?.candles || raw?.result || [];
-
-  if (!Array.isArray(arr)) return [];
-
-  return arr.map(x => {
-    const t = Number(x.t ?? x.time ?? x.timestamp ?? x.openTime);
-    const o = Number(x.o ?? x.open);
-    const h = Number(x.h ?? x.high);
-    const l = Number(x.l ?? x.low);
-    const c = Number(x.c ?? x.close);
-    if (![t,o,h,l,c].every(Number.isFinite)) return null;
-    return {t: t < 1e12 ? t*1000 : t, o,h,l,c};
-  }).filter(Boolean).sort((a,b)=>a.t-b.t);
+function updateStats(){
+ if(!data.length)return;
+ $("statHigh").textContent=fmt(Math.max(...data.map(b=>b.high)));
+ $("statLow").textContent=fmt(Math.min(...data.map(b=>b.low)));
+ const s=data.slice(-20);
+ $("statMA").textContent=fmt(s.reduce((a,b)=>a+b.close,0)/s.length);
 }
 
-async function loadData(){
-  if(busy) return;
-  busy = true;
-  setStatus(tr("loading"));
-  try{
-    const url = `${API}?interval=${encodeURIComponent(tf)}&limit=300`;
-    const response = await fetch(url, {cache:"no-store"});
-    if(!response.ok) throw new Error("HTTP "+response.status);
-    const json = await response.json();
-    const data = normalize(json);
-    if(!data.length) throw new Error("No candle data");
+function visibleRange(){
+ if(!data.length)return{bars:[],start:0,end:0};
+ const count=clamp(Math.round(view.count),10,data.length);
+ const start=view.follow?Math.max(0,data.length-count):
+  clamp(Math.round(view.start),0,Math.max(0,data.length-count));
+ return{bars:data.slice(start,start+count),start,end:start+count};
+}
 
-    candles = data;
-    selected = candles.length - 1;
-    offset = 0;
-    lastFetch = Date.now();
-    updateSummary();
-    updateSelected();
-    draw();
-    setStatus(tr("connected"), true);
-    $("message").textContent = "";
-    $("updated").textContent = tr("updated") +
-      new Date().toLocaleString(language==="ar" ? "ar-JO":"en-US");
-  }catch(error){
-    console.error(error);
-    setStatus(tr("error"));
-    $("message").textContent = tr("error") + " (" + error.message + ")";
-  }finally{
-    busy = false;
+function sizeCanvas(){
+ const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ return{w:r.width,h:r.height};
+}
+
+function calcPivots(bars,left=2,right=2){
+ const highs=[],lows=[];
+ for(let i=left;i<bars.length-right;i++){
+  let hi=true,lo=true;
+  for(let j=i-left;j<=i+right;j++){
+   if(j===i)continue;
+   if(bars[j].high>=bars[i].high)hi=false;
+   if(bars[j].low<=bars[i].low)lo=false;
   }
+  if(hi)highs.push({index:i,price:bars[i].high,type:"R"});
+  if(lo)lows.push({index:i,price:bars[i].low,type:"S"});
+ }
+ return{highs,lows};
 }
 
-function movingAverage(index, period=20){
-  if(index < period-1) return null;
-  let sum=0;
-  for(let i=index-period+1;i<=index;i++) sum += candles[i].c;
-  return sum/period;
+function getBounds(bars){
+ const min0=Math.min(...bars.map(b=>b.low));
+ const max0=Math.max(...bars.map(b=>b.high));
+ const span=Math.max(max0-min0,.01);
+ const center=(min0+max0)/2+view.priceShift*span;
+ const half=span*.58*view.priceScale;
+ return{min:center-half,max:center+half};
 }
 
-function updateSummary(){
-  if(!candles.length) return;
-  const highs=candles.map(x=>x.h);
-  const lows=candles.map(x=>x.l);
-  $("lastPrice").textContent = fmt(candles.at(-1).c);
-  $("periodHigh").textContent = fmt(Math.max(...highs));
-  $("periodLow").textContent = fmt(Math.min(...lows));
-  $("candleCount").textContent = candles.length;
-  $("maValue").textContent = fmt(movingAverage(candles.length-1) || 0);
-  updateLevels();
-}
-
-function fmt(n){
-  return Number(n).toLocaleString("en-US",{
-    minimumFractionDigits:2,maximumFractionDigits:3
-  });
-}
-
-function updateSelected(){
-  if(!candles.length) return;
-  const x=candles[Math.max(0,Math.min(selected,candles.length-1))];
-  $("o").textContent=fmt(x.o);
-  $("h").textContent=fmt(x.h);
-  $("l").textContent=fmt(x.l);
-  $("c").textContent=fmt(x.c);
-  $("candleTime").textContent =
-    (language==="ar"?"وقت الشمعة: ":"Candle time: ") +
-    new Date(x.t).toLocaleString(language==="ar"?"ar-JO":"en-US");
-}
-
-function updateLevels(){
-  const swings=[];
-  for(let i=2;i<candles.length-2;i++){
-    const x=candles[i];
-    const isHigh=x.h>candles[i-1].h && x.h>candles[i-2].h &&
-                 x.h>candles[i+1].h && x.h>candles[i+2].h;
-    const isLow=x.l<candles[i-1].l && x.l<candles[i-2].l &&
-                x.l<candles[i+1].l && x.l<candles[i+2].l;
-    if(isHigh) swings.push({price:x.h,type:"high",time:x.t});
-    if(isLow) swings.push({price:x.l,type:"low",time:x.t});
-  }
-  const recent=swings.slice(-8).reverse();
-  $("levels").innerHTML = recent.length ? recent.map(s=>`
-    <div class="level">
-      <span>${s.type==="high" ?
-        (language==="ar"?"قمة سابقة":"Previous high"):
-        (language==="ar"?"قاع سابق":"Previous low")}</span>
-      <b style="color:${s.type==="high"?"var(--blue)":"var(--purple)"}">${fmt(s.price)}</b>
-    </div>`).join("") :
-    `<div class="description">${tr("noData")}</div>`;
-}
-
-function resizeCanvas(){
-  const rect=canvas.getBoundingClientRect();
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  canvas.width=Math.round(rect.width*dpr);
-  canvas.height=Math.round(rect.height*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  draw();
+function label(text,x,y,color="#fff"){
+ ctx.save();ctx.font="bold 10px Arial";
+ const pad=4,w=ctx.measureText(text).width+pad*2,h=16;
+ const bx=clamp(x,2,canvas.clientWidth-w-2);
+ const by=clamp(y-h,2,canvas.clientHeight-h-2);
+ ctx.fillStyle="rgba(8,13,23,.9)";ctx.fillRect(bx,by,w,h);
+ ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.strokeRect(bx,by,w,h);
+ ctx.fillStyle=color;ctx.textAlign="left";ctx.fillText(text,bx+pad,by+11);
+ ctx.restore();
 }
 
 function draw(){
-  const W=canvas.clientWidth,H=canvas.clientHeight;
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle="#0c1421";
-  ctx.fillRect(0,0,W,H);
-  if(!candles.length){
-    ctx.fillStyle="#9aabc1";ctx.font="13px Arial";
-    ctx.textAlign="center";
-    ctx.fillText(tr("pending"),W/2,H/2);
-    return;
+ const{w,h}=sizeCanvas();
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#080f1d";ctx.fillRect(0,0,w,h);
+ if(!data.length){
+  ctx.fillStyle="#9eacc0";ctx.textAlign="center";
+  ctx.fillText("بانتظار بيانات الشموع",w/2,h/2);return;
+ }
+ const{bars,start}=visibleRange();
+ if(!bars.length)return;
+ const left=12,right=76,top=22,bottom=30;
+ const plotW=w-left-right,plotH=h-top-bottom;
+ const padSlots=Math.max(8,Math.round(bars.length*.12));
+ const slot=plotW/(bars.length+padSlots);
+ const bounds=getBounds(bars),min=bounds.min,max=bounds.max;
+ const y=p=>top+(max-p)/(max-min)*plotH;
+ const x=i=>left+(i+.5)*slot;
+ lastDrawGeometry={w,h,left,right,top,bottom,plotW,plotH,slot,start,bars,min,max};
+
+ ctx.font="10px Arial";ctx.textAlign="left";
+ for(let i=0;i<=5;i++){
+  const yy=top+plotH*i/5,p=max-(max-min)*i/5;
+  ctx.strokeStyle="#1d2b40";ctx.beginPath();
+  ctx.moveTo(left,yy);ctx.lineTo(w-right+4,yy);ctx.stroke();
+  ctx.fillStyle="#9eacc0";ctx.fillText(fmt(p),w-right+8,yy+3);
+ }
+ for(let i=0;i<bars.length;i+=Math.max(1,Math.floor(bars.length/5))){
+  const xx=x(i);
+  ctx.strokeStyle="#142238";ctx.beginPath();
+  ctx.moveTo(xx,top);ctx.lineTo(xx,top+plotH);ctx.stroke();
+  ctx.fillStyle="#8292a9";ctx.textAlign="center";
+  ctx.fillText(jordanTime(bars[i].time).slice(6),xx,h-8);
+ }
+ const piv=calcPivots(bars);
+ if($("showFVG").checked)drawFVG(bars,x,y,slot);
+ if($("showFib").checked)drawFib(bars,y,left,w-right,top,plotH);
+ if($("showMA").checked)drawMA(bars,x,y);
+ if($("showSwing").checked)drawSwings(piv,x,y);
+ if($("showSweep").checked)drawSweeps(bars,x,y);
+ if($("showSR").checked)drawSR(piv,y,left,w-right,top,plotH);
+
+ const candleW=Math.max(2,Math.min(11,slot*.64));
+ bars.forEach((b,i)=>{
+  const xx=x(i),yo=y(b.open),yc=y(b.close),yh=y(b.high),yl=y(b.low);
+  const up=b.close>=b.open;
+  ctx.strokeStyle=up?"#32cf91":"#ff6678";
+  ctx.fillStyle=up?"#32cf91":"#ff6678";
+  ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,yh);ctx.lineTo(xx,yl);ctx.stroke();
+  ctx.fillRect(xx-candleW/2,Math.min(yo,yc),candleW,Math.max(1,Math.abs(yc-yo)));
+ });
+ if(lastPrice!=null){
+  const py=y(lastPrice);
+  if(py>=top&&py<=top+plotH){
+   ctx.setLineDash([5,4]);ctx.strokeStyle="#f4c45e";ctx.lineWidth=1.4;
+   ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right+2,py);ctx.stroke();
+   ctx.setLineDash([]);
+   ctx.fillStyle="#f4c45e";ctx.fillRect(w-right+4,py-9,69,18);
+   ctx.fillStyle="#111827";ctx.font="10px Arial";ctx.textAlign="center";
+   ctx.fillText(fmt(lastPrice),w-right+38,py+3);
   }
-
-  const right=58, left=8, top=15, bottom=25;
-  const chartW=W-left-right, chartH=H-top-bottom;
-  const maxVisible=Math.max(10,Math.floor(chartW/(7*zoom)));
-  const end=Math.max(1,candles.length-offset);
-  const start=Math.max(0,end-maxVisible);
-  const visible=candles.slice(start,end);
-  if(!visible.length) return;
-
-  const allPrices=visible.flatMap(x=>[x.h,x.l]);
-  let min=Math.min(...allPrices),max=Math.max(...allPrices);
-  const padding=(max-min)*.08 || max*.001;
-  min-=padding;max+=padding;
-  const y=p=>top+(max-p)/(max-min)*chartH;
-  const step=chartW/Math.max(maxVisible,1);
-  const candleW=Math.max(2,Math.min(12,step*.65));
-
-  ctx.strokeStyle="#1e2b3e";ctx.lineWidth=1;
-  ctx.font="10px Arial";ctx.textAlign="left";
-  for(let i=0;i<=5;i++){
-    const yy=top+chartH*i/5;
-    const val=max-(max-min)*i/5;
-    ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(W-right,yy);ctx.stroke();
-    ctx.fillStyle="#9aabc1";ctx.fillText(fmt(val),W-right+5,yy+3);
-  }
-
-  if($("rangeToggle").checked){
-    const highs=visible.map(x=>x.h),lows=visible.map(x=>x.l);
-    ctx.strokeStyle="rgba(84,169,255,.45)";
-    ctx.setLineDash([4,4]);
-    ctx.beginPath();ctx.moveTo(left,y(Math.max(...highs)));
-    ctx.lineTo(W-right,y(Math.max(...highs)));ctx.stroke();
-    ctx.strokeStyle="rgba(177,138,255,.45)";
-    ctx.beginPath();ctx.moveTo(left,y(Math.min(...lows)));
-    ctx.lineTo(W-right,y(Math.min(...lows)));ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  visible.forEach((x,j)=>{
-    const i=start+j;
-    const xx=left+j*step+step/2;
-    const up=x.c>=x.o;
-    const color=up?"#19c995":"#ff6175";
-    ctx.strokeStyle=color;ctx.fillStyle=color;
-    ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(xx,y(x.h));ctx.lineTo(xx,y(x.l));ctx.stroke();
-    const bodyTop=y(Math.max(x.o,x.c));
-    const bodyBottom=y(Math.min(x.o,x.c));
-    ctx.fillRect(xx-candleW/2,bodyTop,candleW,
-      Math.max(1,bodyBottom-bodyTop));
-    if(i===selected){
-      ctx.strokeStyle="#e9bd55";ctx.lineWidth=1.5;
-      ctx.strokeRect(xx-candleW/2-2,bodyTop-2,candleW+4,
-        Math.max(5,bodyBottom-bodyTop)+4);
-    }
-  });
-
-  if($("maToggle").checked){
-    ctx.strokeStyle="#e9bd55";ctx.lineWidth=1.6;
-    ctx.beginPath();let started=false;
-    visible.forEach((x,j)=>{
-      const i=start+j,ma=movingAverage(i);
-      if(ma===null)return;
-      const xx=left+j*step+step/2;
-      if(!started){ctx.moveTo(xx,y(ma));started=true;}
-      else ctx.lineTo(xx,y(ma));
-    });
-    ctx.stroke();
-  }
-
-  if($("swingToggle").checked){
-    for(let i=Math.max(2,start);i<Math.min(candles.length-2,end);i++){
-      const x=candles[i];
-      const hi=x.h>candles[i-1].h && x.h>candles[i-2].h &&
-        x.h>candles[i+1].h && x.h>candles[i+2].h;
-      const lo=x.l<candles[i-1].l && x.l<candles[i-2].l &&
-        x.l<candles[i+1].l && x.l<candles[i+2].l;
-      const j=i-start,xx=left+j*step+step/2;
-      if(hi || lo){
-        ctx.fillStyle=hi?"#54a9ff":"#b18aff";
-        ctx.beginPath();
-        ctx.arc(xx,y(hi?x.h:x.l),3,0,Math.PI*2);
-        ctx.fill();
-      }
-    }
-  }
-
-  const last=visible.at(-1).c;
-  ctx.strokeStyle="#e9bd55";ctx.setLineDash([3,3]);
-  ctx.beginPath();ctx.moveTo(left,y(last));ctx.lineTo(W-right,y(last));ctx.stroke();
+ }
+ if(manualPrice!=null){
+  const py=y(manualPrice);
+  ctx.setLineDash([3,4]);ctx.strokeStyle="#fff";ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right+2,py);ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle="#e9bd55";ctx.fillRect(W-right,y(last)-9,right-2,18);
-  ctx.fillStyle="#111";ctx.font="10px Arial";ctx.textAlign="center";
-  ctx.fillText(fmt(last),W-right/2,y(last)+3);
+  ctx.fillStyle="#fff";ctx.fillRect(w-right+4,py-10,69,20);
+  ctx.fillStyle="#101827";ctx.font="10px Arial";ctx.textAlign="center";
+  ctx.fillText(fmt(manualPrice),w-right+38,py+3);
+  ctx.beginPath();ctx.arc(w-right-3,py,7,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+ }
+ ctx.strokeStyle="#30425b";ctx.beginPath();
+ ctx.moveTo(w-right,top);ctx.lineTo(w-right,top+plotH);ctx.stroke();
 }
 
-let pointers=new Map(),startX=0,startOffset=0,startDistance=0,startZoom=1;
-function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function drawMA(bars,x,y){
+ let sum=0,started=false,last=null;
+ ctx.strokeStyle="#69aaff";ctx.lineWidth=1.7;ctx.beginPath();
+ bars.forEach((b,i)=>{
+  sum+=b.close;if(i>=20)sum-=bars[i-20].close;
+  if(i>=19){
+   last=sum/20;
+   if(!started){ctx.moveTo(x(i),y(last));started=true;}
+   else ctx.lineTo(x(i),y(last));
+  }
+ });
+ if(started){ctx.stroke();label("MA20 "+fmt(last),canvas.clientWidth-82,y(last)-4,"#69aaff");}
+}
+
+function drawFVG(bars,x,y,slot){
+ for(let i=2;i<bars.length;i++){
+  const a=bars[i-2],c=bars[i];
+  let upper,lower;
+  if(c.low>a.high){upper=c.low;lower=a.high;}
+  else if(c.high<a.low){upper=a.low;lower=c.high;}
+  else continue;
+  const xx=x(i-2),yy1=y(upper),yy2=y(lower);
+  const top=Math.min(yy1,yy2),height=Math.max(2,Math.abs(yy2-yy1));
+  ctx.fillStyle="rgba(182,140,255,.18)";
+  ctx.fillRect(xx,top,Math.max(slot*3,4),height);
+  ctx.strokeStyle="rgba(182,140,255,.75)";
+  ctx.strokeRect(xx,top,Math.max(slot*3,4),height);
+  if(height>15)label("FVG "+fmt(upper)+" / "+fmt(lower),xx+4,top+height/2,"#c7aaff");
+ }
+}
+
+function drawFib(bars,y,left,right,top,plotH){
+ if(bars.length<3)return;
+ const hi=Math.max(...bars.map(b=>b.high));
+ const lo=Math.min(...bars.map(b=>b.low));
+ const diff=hi-lo;if(!diff)return;
+ [0,.236,.382,.5,.618,.786,1].forEach(r=>{
+  const p=hi-diff*r,yy=y(p);
+  if(yy<top||yy>top+plotH)return;
+  ctx.strokeStyle="rgba(233,182,91,.55)";
+  ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();
+  label("Fib "+(r*100).toFixed(1)+"% · "+fmt(p),left+5,yy-2,"#e9b65b");
+ });
+}
+
+function drawSwings(piv,x,y){
+ piv.highs.forEach(p=>{
+  ctx.fillStyle="#ff6678";ctx.beginPath();ctx.arc(x(p.index),y(p.price)-5,3,0,Math.PI*2);ctx.fill();
+  label("Swing High "+fmt(p.price),x(p.index)+5,y(p.price)-7,"#ff8995");
+ });
+ piv.lows.forEach(p=>{
+  ctx.fillStyle="#32cf91";ctx.beginPath();ctx.arc(x(p.index),y(p.price)+5,3,0,Math.PI*2);ctx.fill();
+  label("Swing Low "+fmt(p.price),x(p.index)+5,y(p.price)+14,"#65e6ad");
+ });
+}
+
+function drawSweeps(bars,x,y){
+ const lookback=8;
+ for(let i=lookback;i<bars.length;i++){
+  const prior=bars.slice(i-lookback,i);
+  const ph=Math.max(...prior.map(b=>b.high));
+  const pl=Math.min(...prior.map(b=>b.low));
+  const b=bars[i];
+  if(b.high>ph&&b.close<ph){
+   ctx.fillStyle="#ffb45c";ctx.beginPath();ctx.arc(x(i),y(b.high)-7,4,0,Math.PI*2);ctx.fill();
+   label("Sweep H "+fmt(b.high),x(i)+5,y(b.high)-8,"#ffb45c");
+  }
+  if(b.low<pl&&b.close>pl){
+   ctx.fillStyle="#ffb45c";ctx.beginPath();ctx.arc(x(i),y(b.low)+7,4,0,Math.PI*2);ctx.fill();
+   label("Sweep L "+fmt(b.low),x(i)+5,y(b.low)+17,"#ffb45c");
+  }
+ }
+}
+
+function drawSR(piv,y,left,right,top,plotH){
+ if(lastPrice==null)return;
+ [...piv.highs,...piv.lows].forEach(p=>{
+  const yy=y(p.price);if(yy<top||yy>top+plotH)return;
+  const upper=p.price>lastPrice;
+  ctx.strokeStyle=upper?"rgba(36,166,83,.75)":"rgba(216,59,73,.75)";
+  ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();
+  ctx.setLineDash([]);
+  label((upper?"مرجع علوي ":"مرجع سفلي ")+fmt(p.price),left+5,yy-2,
+   upper?"#65e6ad":"#ff8995");
+ }
+}
+
+function priceAt(clientY){
+ const rect=canvas.getBoundingClientRect(),g=lastDrawGeometry;
+ if(!g)return lastPrice;
+ const yy=clientY-rect.top;
+ return g.max-(yy-g.top)/(g.h-g.top-g.bottom)*(g.max-g.min);
+}
 
 canvas.addEventListener("pointerdown",e=>{
-  canvas.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
-  if(pointers.size===1){startX=e.clientX;startOffset=offset;}
-  if(pointers.size===2){
-    const pts=[...pointers.values()];
-    startDistance=distance(pts[0],pts[1]);
-    startZoom=zoom;
-  }
+ canvas.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2){
+  const pts=[...pointers.values()];
+  pinchStart={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),count:view.count,start:view.start};
+  gesture=null;return;
+ }
+ if(lineMode){
+  manualPrice=priceAt(e.clientY);lineMode=false;
+  $("lineMode").classList.remove("active");draw();return;
+ }
+ const rect=canvas.getBoundingClientRect(),g=lastDrawGeometry;
+ if(manualPrice!=null&&g){
+  const py=rect.top+g.top+(g.max-manualPrice)/(g.max-g.min)*g.plotH;
+  if(Math.abs(e.clientY-py)<18&&e.clientX>rect.right-100){draggingManual=true;gesture=null;return;}
+ }
+ gesture={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,
+  start:view.follow?Math.max(0,data.length-view.count):view.start,
+  count:view.count,shift:view.priceShift,follow:view.follow};
 });
 
 canvas.addEventListener("pointermove",e=>{
-  if(!pointers.has(e.pointerId))return;
-  pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
-  const W=canvas.clientWidth;
-  if(pointers.size===2){
-    const pts=[...pointers.values()];
-    const d=distance(pts[0],pts[1]);
-    if(startDistance>0){
-      zoom=Math.max(.5,Math.min(4,startZoom*d/startDistance));
-      draw();
-    }
-  }else if(pointers.size===1 && Math.abs(e.clientX-startX)>3){
-    const step=W/Math.max(10,Math.floor(W/(7*zoom)));
-    offset=Math.max(0,Math.min(candles.length-1,
-      startOffset+Math.round((e.clientX-startX)/Math.max(step,1))));
-    draw();
-  }
+ if(!pointers.has(e.pointerId))return;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2&&pinchStart){
+  const pts=[...pointers.values()];
+  const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+  view.count=clamp(Math.round(pinchStart.count*pinchStart.distance/Math.max(1,d)),15,Math.max(15,data.length));
+  view.start=clamp(pinchStart.start,0,Math.max(0,data.length-view.count));
+  view.follow=false;draw();return;
+ }
+ if(draggingManual){manualPrice=priceAt(e.clientY);draw();return;}
+ if(!gesture)return;
+ const dx=e.clientX-gesture.startX,dy=e.clientY-gesture.startY,g=lastDrawGeometry;
+ if(!g)return;
+ const moveBars=Math.round(-dx*gesture.count/Math.max(100,g.plotW));
+ view.count=gesture.count;
+ view.start=clamp(gesture.start+moveBars,0,Math.max(0,data.length-view.count));
+ view.follow=view.start+view.count>=data.length-1;
+ view.priceShift=gesture.shift+(dy/g.h)*1.3;
+ draw();
 });
 
-function pointerEnd(e){
-  const p=pointers.get(e.pointerId);
-  if(p && pointers.size===1){
-    const moved=Math.abs(e.clientX-startX);
-    if(moved<8){
-      const rect=canvas.getBoundingClientRect();
-      const x=e.clientX-rect.left;
-      const W=canvas.clientWidth;
-      const chartW=W-66;
-      const maxVisible=Math.max(10,Math.floor(chartW/(7*zoom)));
-      const end=Math.max(1,candles.length-offset);
-      const start=Math.max(0,end-maxVisible);
-      const step=chartW/maxVisible;
-      const index=start+Math.floor((x-8)/step);
-      if(index>=0 && index<candles.length){
-        selected=index;updateSelected();draw();
-      }
-    }
-  }
-  pointers.delete(e.pointerId);
-  if(!pointers.size) startDistance=0;
+function endPointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size<2)pinchStart=null;
+ if(pointers.size===0){gesture=null;draggingManual=false;}
 }
-canvas.addEventListener("pointerup",pointerEnd);
-canvas.addEventListener("pointercancel",e=>pointers.delete(e.pointerId));
+canvas.addEventListener("pointerup",endPointer);
+canvas.addEventListener("pointercancel",endPointer);
 
 canvas.addEventListener("wheel",e=>{
-  e.preventDefault();
-  zoom=Math.max(.5,Math.min(4,zoom*(e.deltaY<0?1.12:.89)));
-  draw();
+ e.preventDefault();
+ const old=view.count,factor=e.deltaY>0?1.12:.89;
+ const n=clamp(Math.round(old*factor),15,Math.max(15,data.length));
+ const anchor=clamp(view.start+old/2,0,data.length);
+ view.start=clamp(Math.round(anchor-n/2),0,Math.max(0,data.length-n));
+ view.count=n;view.follow=false;draw();
 },{passive:false});
 
+$("lineMode").onclick=()=>{
+ lineMode=!lineMode;$("lineMode").classList.toggle("active",lineMode);
+ $("sourceStatus").textContent=lineMode?"اضغط على الشارت لوضع الخط اليدوي":"";
+};
+$("deleteLine").onclick=()=>{manualPrice=null;draw();};
+$("resetView").onclick=()=>{
+ view={start:0,count:90,priceShift:0,priceScale:1,follow:true};draw();
+};
+$("resetZoom").onclick=()=>{
+ view.count=Math.min(90,Math.max(15,data.length));
+ view.follow=true;view.priceShift=0;view.priceScale=1;draw();
+};
+$("refreshBtn").onclick=loadMain;
+$("refreshLevels").onclick=loadAllFrames;
+
 $("timeframes").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-tf]");
-  if(!b)return;
-  tf=b.dataset.tf;
-  document.querySelectorAll("#timeframes button").forEach(x=>
-    x.classList.toggle("active",x===b));
-  loadData();
+ const b=e.target.closest("button[data-tf]");if(!b)return;
+ currentTF=b.dataset.tf;
+ document.querySelectorAll("#timeframes button").forEach(x=>x.classList.toggle("active",x===b));
+ data=frameData[currentTF]||[];
+ lastPrice=data.length?data[data.length-1].close:null;
+ view={start:0,count:90,priceShift:0,priceScale:1,follow:true};
+ updateHeader();updateStats();draw();loadMain();
 });
 
-["maToggle","swingToggle","rangeToggle"].forEach(id=>{
-  $(id).addEventListener("change",draw);
-});
+["showFVG","showFib","showSR","showSwing","showSweep","showMA"]
+ .forEach(id=>$(id).addEventListener("change",draw));
 
-$("languageBtn").addEventListener("click",()=>{
-  language=language==="ar"?"en":"ar";
-  document.documentElement.lang=language;
-  document.documentElement.dir=language==="ar"?"rtl":"ltr";
-  $("languageBtn").textContent=language==="ar"?"English":"العربية";
-  for(const id of ["subtitle","marketName","candleTitle","toolsTitle",
-    "historyTitle","levelsTitle","historyNote","legendTitle","chartHint"]){
-    const key=id==="subtitle"?"subtitle":id;
-    if(translations[language][key]) $(id).textContent=tr(key);
-  }
-  $("updated").textContent=tr("updated")+
-    new Date(lastFetch||Date.now()).toLocaleString(language==="ar"?"ar-JO":"en-US");
-  updateSelected();updateLevels();draw();
-});
+function median(a){
+ if(!a.length)return 0;
+ const s=a.slice().sort((x,y)=>x-y),m=Math.floor(s.length/2);
+ return s.length%2?s[m]:(s[m-1]+s[m])/2;
+}
 
-window.addEventListener("resize",resizeCanvas);
-resizeCanvas();
-loadData();
-setInterval(loadData,REFRESH_MS);
-})();
+function getDayBuckets(bars){
+ const now=Date.now(),todayStart=jordanDayStart(now),yesterdayStart=todayStart-86400000;
+ return{
+  today:bars.filter(b=>b.time>=todayStart&&b.time<=now),
+  yesterday:bars.filter(b=>b.time>=yesterdayStart&&b.time<todayStart)
+ };
+}
+
+function buildCandidates(bars,tf,dayName){
+ if(!bars||bars.length<5)return[];
+ const{highs,lows}=calcPivots(bars,2,2);
+ return[...highs,...lows].map(p=>({
+  price:p.price,type:p.type,frame:tf,index:p.index,
+  confirmIndex:p.index+2,bars,dayName,
+  time:bars[p.index].time
+ }));
+}
+
+function historicalRetests(c,tolerance){
+ let visits=0,inside=false,eligible=0;
+ for(let i=c.confirmIndex+1;i<c.bars.length;i++){
+  const b=c.bars[i];
+  const touched=b.low<=c.price+tolerance&&b.high>=c.price-tolerance;
+  if(!inside&&touched){visits++;eligible++;}
+  inside=touched;
+ }
+ return{visits,eligible};
+}
+
+function collectCandidates(){
+ const all=[];
+ FRAMES.forEach(tf=>{
+  const bars=frameData[tf];
+  if(!bars||!bars.length)return;
+  const buckets=getDayBuckets(bars);
+  all.push(...buildCandidates(buckets.today,tf,"اليوم الحالي"));
+ });
+ return all;
+}
+
+function collectYesterdayCandidates(){
+ const all=[];
+ FRAMES.forEach(tf=>{
+  const bars=frameData[tf];
+  if(!bars||!bars.length)return;
+  const buckets=getDayBuckets(bars);
+  all.push(...buildCandidates(buckets.yesterday,tf,"اليوم السابق"));
+ });
+ return all;
+}
+
+function clusterCandidates(candidates){
+ const result=[];
+ ["S","R"].forEach(type=>{
+  const sorted=candidates.filter(c=>c.type===type).sort((a,b)=>a.price-b.price);
+  const groups=[];
+  const tolerance=Math.max(Math.abs(lastPrice||1)*.00035,.05);
+  sorted.forEach(c=>{
+   let g=groups.find(x=>Math.abs(c.price-x.center)<=tolerance);
+   if(!g){g={items:[],center:c.price};groups.push(g);}
+   g.items.push(c);
+   g.center=g.items.reduce((s,x)=>s+x.price,0)/g.items.length;
+  });
+  groups.forEach(g=>{
+   const items=g.items;let visits=0,eligible=0;
+   items.forEach(c=>{
+    const r=historicalRetests(c,Math.max(tolerance*.45,.01));
+    visits+=r.visits;eligible+=r.eligible;
+   });
+   result.push({
+    type,price:g.center,
+    frames:[...new Set(items.map(x=>x.frame))],
+    count:items.length,visits,eligible,
+    dayName:items.some(x=>x.dayName==="اليوم الحالي")?"اليوم الحالي":"اليوم السابق",
+    time:Math.max(...items.map(x=>x.time))
+   });
+  });
+ });
+ return result;
+}
+
+function chooseNearestThree(levels){
+ // The list is ordered nearest-to-farthest.
+ if(levels.length<=3)return levels;
+ return[levels[0],levels[Math.floor((levels.length-1)/2)],levels[levels.length-1]];
+}
+
+function renderLevelRows(id,levels,kind){
+ const el=$(id);
+ if(!levels.length){
+  el.innerHTML='<div class="note" style="color:white">لا توجد مراجع كافية ضمن نطاق اليومين.</div>';
+  return;
+ }
+ const names=kind==="upper"?
+  ["المرجع الثالث","المرجع الثاني","المرجع الأول"]:
+  ["المرجع الأول","المرجع الثاني","المرجع الثالث"];
+ el.innerHTML=levels.map((l,i)=>{
+  const rate=l.eligible>=5?(100*l.visits/l.eligible).toFixed(1)+"%":"بيانات غير كافية";
+  return `<div class="target-row">
+   <div>
+    ${names[i]||"مرجع تاريخي"}
+    <div style="font-size:9px;font-weight:400;opacity:.9;margin-top:4px;line-height:1.8">
+     المصدر: ${l.dayName}<br>
+     الفريم: ${l.frames.join(" + ")}<br>
+     وقت التكوّن: ${jordanTime(l.time)}<br>
+     الزيارات التاريخية: ${l.visits} · الحالات المختبرة: ${l.eligible}<br>
+     معدل إعادة الاختبار التاريخي: ${rate}
+    </div>
+   </div>
+   <div class="target-value">${fmt(l.price)}</div>
+  </div>`;
+ }).join("");
+}
+
+function renderLevels(){
+ if(lastPrice==null)return;
+ const today=collectCandidates();
+ let selected=clusterCandidates(today);
+
+ // If the current day does not provide enough nearby levels,
+ // supplement only the missing side from yesterday.
+ const upperToday=selected.filter(x=>x.type==="R"&&x.price>lastPrice&&x.price-lastPrice>=MIN_LEVEL_DISTANCE);
+ const lowerToday=selected.filter(x=>x.type==="S"&&x.price<lastPrice&&lastPrice-x.price>=MIN_LEVEL_DISTANCE);
+
+ const yesterday=clusterCandidates(collectYesterdayCandidates());
+ const upperYesterday=yesterday.filter(x=>x.type==="R"&&x.price>lastPrice&&x.price-lastPrice>=MIN_LEVEL_DISTANCE);
+ const lowerYesterday=yesterday.filter(x=>x.type==="S"&&x.price<lastPrice&&lastPrice-x.price>=MIN_LEVEL_DISTANCE);
+
+ let upper=[...upperToday];
+ let lower=[...lowerToday];
+
+ if(upper.length<3){
+  upperYesterday.sort((a,b)=>a.price-b.price).forEach(x=>{
+   if(upper.length<3&&!upper.some(y=>Math.abs(y.price-x.price)<1))upper.push(x);
+  });
+ }
+ if(lower.length<3){
+  lowerYesterday.sort((a,b)=>b.price-a.price).forEach(x=>{
+   if(lower.length<3&&!lower.some(y=>Math.abs(y.price-x.price)<1))lower.push(x);
+  });
+ }
+
+ // Nearest to farthest, without reaching outside the two-day window.
+ upper.sort((a,b)=>a.price-b.price);
+ lower.sort((a,b)=>b.price-a.price);
+
+ const upperChosen=chooseNearestThree(upper).reverse();
+ const lowerChosen=chooseNearestThree(lower);
+
+ renderLevelRows("upperLevels",upperChosen,"upper");
+ renderLevelRows("lowerLevels",lowerChosen,"lower");
+}
+
+async function loadAllFrames(){
+ if(levelFetchBusy)return;
+ levelFetchBusy=true;
+ $("levelWindow").textContent="جارٍ تحميل بيانات اليوم الحالي واليوم السابق على الفريمات الستة...";
+ try{
+  const results=await Promise.allSettled(FRAMES.map(tf=>fetchFrame(tf)));
+  results.forEach((r,i)=>{
+   if(r.status==="fulfilled")frameData[FRAMES[i]]=r.value;
+  });
+  const available=FRAMES.filter(tf=>frameData[tf]);
+  if(!available.length)throw new Error("لم تصل بيانات الفريمات");
+  renderLevels();
+  $("levelWindow").textContent=
+   "النطاق: اليوم الحالي، واليوم السابق عند الحاجة. الفريمات المتاحة: "+
+   available.join(" · ")+" · توقيت الأردن.";
+ }catch(err){
+  $("levelWindow").textContent=
+   "تعذّر تحميل بعض الفريمات. قد تكون بعض المراجع غير مكتملة.";
+  renderLevels();
+ }finally{levelFetchBusy=false;}
+}
+
+FRAMES.forEach(tf=>frameData[tf]=null);
+updateHeader();
+loadMain();
+loadAllFrames();
+setInterval(loadMain,5000);
+setInterval(loadAllFrames,60000);
+window.addEventListener("resize",draw);
 </script>
 </body>
 </html>
