@@ -1,171 +1,178 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRADER SKILL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<title>TRADER SKILL V6</title>
 
 <style>
 :root {
-  --bg: #080d16;
-  --panel: #111a29;
-  --line: #26354b;
-  --text: #f4f7fb;
-  --muted: #a9b7c9;
-  --blue: #66c7ff;
-  --green: #35c78a;
-  --red: #ff737d;
+  color-scheme: dark;
+  --bg:#080d16;
+  --panel:#111a29;
+  --line:#26354b;
+  --text:#f4f7fb;
+  --muted:#a9b7c9;
+  --accent:#66c7ff;
+  --green:#35c78a;
+  --red:#ff737d;
+  --gold:#e8bd63;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 
 header {
-  padding: 18px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  padding:17px 16px;
+  border-bottom:1px solid var(--line);
 }
 
-h1 { font-size: 22px; margin: 0; }
+h1 { font-size:21px; margin:0; }
+h2 { font-size:15px; margin:0 0 11px; }
 
-h2 {
-  font-size: 16px;
-  margin: 0 0 12px;
-}
-
-.sub {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 5px;
-}
+.sub,.muted { color:var(--muted); font-size:12px; }
 
 main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 14px;
-  display: grid;
-  gap: 12px;
+  max-width:1120px;
+  margin:auto;
+  padding:14px;
+  display:grid;
+  gap:12px;
 }
 
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
 }
 
 .controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
 }
 
-input, select, button {
-  background: #0b1320;
-  border: 1px solid #31435c;
-  color: white;
-  border-radius: 9px;
-  padding: 12px;
-  font-size: 14px;
-  min-width: 0;
+input,select,button {
+  background:#0b1320;
+  border:1px solid #31435c;
+  color:var(--text);
+  border-radius:9px;
+  padding:10px;
+  font-size:14px;
+  min-width:0;
 }
 
 button {
-  background: #15304a;
-  border-color: #2b638b;
-  font-weight: bold;
-  cursor: pointer;
+  background:#15304a;
+  border-color:#2b638b;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.wide { grid-column: 1 / -1; }
 
 .frames {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-top: 12px;
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:10px;
 }
 
-.frames button { padding: 8px 12px; }
+.frames button { padding:8px 12px; }
 
 .frames button.active {
-  background: #17608a;
-  border-color: var(--blue);
+  background:#17608a;
+  border-color:#65caff;
 }
 
 .chartwrap {
-  height: 340px;
-  margin-top: 10px;
+  height:350px;
+  position:relative;
+  margin-top:8px;
 }
 
 canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
+  width:100%;
+  height:100%;
+  display:block;
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
 }
 
 .metric {
-  background: #0b1320;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px;
-  min-width: 0;
+  background:#0b1320;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px;
 }
 
 .metric b {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 7px;
+  display:block;
+  font-size:12px;
+  margin-bottom:6px;
 }
 
 .metric span {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.7;
-  overflow-wrap: anywhere;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.65;
+  overflow-wrap:anywhere;
 }
 
 .status {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:9px;
 }
 
 .notice {
-  border-right: 3px solid var(--blue);
-  padding: 12px;
-  background: #0b1725;
-  border-radius: 8px;
-  color: #c8d8e8;
-  font-size: 12px;
-  line-height: 1.9;
+  border-right:3px solid var(--gold);
+  padding:10px 12px;
+  background:#171b22;
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.8;
 }
 
-@media (min-width: 760px) {
-  .controls {
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-  }
+.table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
 
-  .wide { grid-column: auto; }
-  .chartwrap { height: 430px; }
+.table th,.table td {
+  padding:9px 6px;
+  border-bottom:1px solid var(--line);
+  text-align:center;
+}
+
+.good { color:var(--green)!important; }
+.bad { color:var(--red)!important; }
+.neutral { color:var(--gold)!important; }
+
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+@media(min-width:760px) {
+  .controls { grid-template-columns:2fr 1fr 1fr 1fr; }
+  .chartwrap { height:430px; }
+  .grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 </style>
 </head>
@@ -173,11 +180,9 @@ canvas {
 <body>
 
 <header>
-  <div>
-    <h1>TRADER SKILL</h1>
-    <div class="sub">منصة تحليل الذهب XAU/USD</div>
-  </div>
-  <div class="sub">نسخة تعليمية</div>
+  <h1>TRADER SKILL</h1>
+  <div class="sub">منصة تحليل الذهب XAU/USD</div>
+  <button id="lang">English</button>
 </header>
 
 <main>
@@ -186,31 +191,25 @@ canvas {
   <h2>مصدر بيانات السوق</h2>
 
   <div class="controls">
-
-    <input
-      id="endpoint"
-      class="wide"
-      type="url"
-      placeholder="ضع رابط JSON لبيانات الذهب هنا"
-    >
+    <input id="endpoint" type="url"
+      value="https://biquote.io/api">
 
     <select id="interval">
       <option value="1m">1 دقيقة</option>
       <option value="5m">5 دقائق</option>
       <option value="15m">15 دقيقة</option>
       <option value="30m">30 دقيقة</option>
-      <option value="1h">ساعة</option>
+      <option value="1h">1 ساعة</option>
       <option value="4h">4 ساعات</option>
       <option value="1d">يومي</option>
     </select>
 
-    <button id="connect">اتصال وتحديث</button>
+    <button id="connect">اتصال تلقائي</button>
     <button id="refresh">تحديث الآن</button>
-
   </div>
 
   <div class="frames">
-    <button data-frame="1m" class="active">1m</button>
+    <button data-frame="1m">1m</button>
     <button data-frame="5m">5m</button>
     <button data-frame="15m">15m</button>
     <button data-frame="30m">30m</button>
@@ -220,490 +219,555 @@ canvas {
   </div>
 
   <div class="status" id="status">
-    بانتظار الاتصال بمصدر البيانات.
+    بانتظار الاتصال بمصدر البيانات
   </div>
 </section>
 
 <section class="panel">
-
-  <h2>
-    الرسم البياني — XAU/USD
-  </h2>
-
-  <div class="sub" id="lastprice">
-    آخر سعر: —
+  <div class="toolbar">
+    <h2>الرسم البياني XAU/USD</h2>
+    <span id="lastprice">—</span>
   </div>
 
   <div class="chartwrap">
     <canvas id="chart"></canvas>
   </div>
 
-  <div class="sub">
-    شموع يابانية OHLC — آخر 90 شمعة
-  </div>
-
+  <label>
+    <input type="checkbox" id="showOverlays" checked>
+    إظهار المتوسطات
+  </label>
 </section>
 
 <section class="panel">
-
-  <h2>التحليل الفني التعليمي</h2>
+  <h2>القراءة الفنية الوصفية</h2>
 
   <div class="grid">
-
     <div class="metric">
-      <b>الاتجاه العام</b>
+      <b>الاتجاه</b>
       <span id="trend">بانتظار البيانات</span>
     </div>
 
     <div class="metric">
-      <b>التغير خلال آخر 20 شمعة</b>
-      <span id="change">—</span>
+      <b>المتوسطات EMA</b>
+      <span id="emas">—</span>
     </div>
 
     <div class="metric">
-      <b>التذبذب</b>
-      <span id="volatility">—</span>
+      <b>RSI 14</b>
+      <span id="rsi">—</span>
     </div>
 
     <div class="metric">
-      <b>حالة البيانات</b>
-      <span id="quality">لم يتم الاتصال</span>
+      <b>ATR 14</b>
+      <span id="atr">—</span>
     </div>
-
   </div>
-
 </section>
 
 <section class="panel">
+  <div class="toolbar">
+    <h2>مقارنة الأطر الزمنية</h2>
+    <button id="mtfRefresh">تحديث المقارنة</button>
+  </div>
 
+  <div style="overflow-x:auto">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>الفريم</th>
+          <th>الميل الوصفي</th>
+          <th>التوافق</th>
+          <th>الشموع</th>
+        </tr>
+      </thead>
+      <tbody id="mtfBody">
+        <tr><td colspan="4">لم يتم تحميل البيانات</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="status" id="mtfStatus"></div>
+</section>
+
+<section class="panel">
   <h2>مفاهيم التحليل الفني</h2>
 
   <div class="grid">
-
     <div class="metric">
       <b>FVG</b>
-      <span>
-        فجوة القيمة العادلة: مفهوم يصف اختلالاً
-        سعرياً بين شموع متتابعة.
-      </span>
+      <span>اختلال سعري بين نطاقات شموع متتابعة.</span>
     </div>
 
     <div class="metric">
       <b>BOS / CHOCH</b>
-      <span>
-        مفاهيم تصف كسر بنية الحركة أو تغير
-        سلوك السعر.
-      </span>
+      <span>مفاهيم كسر البنية وتغير سلوك الحركة.</span>
     </div>
 
     <div class="metric">
-      <b>السيولة</b>
-      <span>
-        مفهوم يصف مناطق قد تتجمع حولها
-        أوامر السوق.
-      </span>
+      <b>Liquidity</b>
+      <span>مناطق اهتمام المشاركين في السوق.</span>
     </div>
 
     <div class="metric">
-      <b>مناطق المتابعة</b>
-      <span>
-        دراسة المناطق التاريخية على الرسم
-        ومقارنة سلوك السعر حولها.
-      </span>
+      <b>جودة البيانات</b>
+      <span id="quality">لم يتم الاتصال</span>
     </div>
-
   </div>
-
 </section>
 
 <div class="notice">
-  هذه المنصة تعليمية وليست توصية مالية أو أداة لتنفيذ الصفقات.
-  الأسعار المعروضة تأتي من مصدر البيانات عند نجاح الاتصال.
-  قد تختلف عن أسعار منصة الوسيط بسبب اختلاف المصدر والتوقيت.
-  يتطلب الاتصال أن يسمح مصدر البيانات بطلبات CORS.
+  هذه نسخة تعليمية لتحليل بيانات السوق. لا تنفذ صفقات ولا تتصل بحساب وسيط. قد تختلف بيانات المصدر عن أسعار JustMarkets.
 </div>
 
 </main>
 
 <script>
 
+'use strict';
+
 const $ = id => document.getElementById(id);
+
+const API_DEFAULT = 'https://biquote.io/api';
+
+const FRAMES = [
+  '1m','5m','15m','30m','1h','4h','1d'
+];
+
+const MINUTES = {
+  '1m':1,
+  '5m':5,
+  '15m':15,
+  '30m':30,
+  '1h':60,
+  '4h':240,
+  '1d':1440
+};
 
 let candles = [];
 let timer = null;
-let currentFrame = "1m";
+let currentFrame = '1m';
+let requestId = 0;
+let lang = 'ar';
+let mtfCache = {};
 
-const canvas = $("chart");
-const ctx = canvas.getContext("2d");
+const canvas = $('chart');
+const ctx = canvas.getContext('2d');
 
+function base() {
+  return $('endpoint').value.trim().replace(/\/+$/,'')
+    || API_DEFAULT;
+}
 
-/* قراءة بيانات JSON */
+function normalizeBars(payload) {
 
-function normalize(payload) {
-
-  let arr = Array.isArray(payload)
+  const arr = Array.isArray(payload)
     ? payload
-    : (
-        payload.points ||
-        payload.data ||
-        payload.candles ||
-        []
-      );
+    : (payload.bars ||
+       payload.points ||
+       payload.data ||
+       payload.candles || []);
 
   return arr.map(x => ({
+    t: Date.parse(x.openTime) ||
+       Number(x.t ?? x.time ?? x.timestamp ?? 0) *
+       (Number(x.t ?? x.time ?? x.timestamp ?? 0) < 1e12 ? 1000 : 1),
 
-    t: Number(
-      x.t ?? x.time ?? x.timestamp ?? 0
-    ),
-
-    o: Number(x.o ?? x.open),
-    h: Number(x.h ?? x.high),
-    l: Number(x.l ?? x.low),
-    c: Number(x.c ?? x.close)
-
-  })).filter(x =>
-
-    [x.o, x.h, x.l, x.c].every(Number.isFinite)
-    && x.h >= x.l
-
-  );
-
+    o:Number(x.open ?? x.o),
+    h:Number(x.high ?? x.h),
+    l:Number(x.low ?? x.l),
+    c:Number(x.close ?? x.c),
+    open:x.isOpen === true
+  }))
+  .filter(x =>
+    [x.t,x.o,x.h,x.l,x.c].every(Number.isFinite) &&
+    x.h >= x.l &&
+    x.h >= Math.max(x.o,x.c) &&
+    x.l <= Math.min(x.o,x.c)
+  )
+  .sort((a,b)=>a.t-b.t);
 }
 
+async function getBars(tf) {
 
-/* رسم الشموع اليابانية */
+  const url =
+    base() +
+    '/XAUUSD/ohlc?interval=' +
+    encodeURIComponent(tf) +
+    '&limit=300';
 
-function drawChart() {
+  const r = await fetch(url,{cache:'no-store'});
 
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
+  if(!r.ok) throw Error('HTTP '+r.status);
 
-  canvas.width = Math.max(
-    1,
-    Math.floor(rect.width * dpr)
-  );
+  const json = await r.json();
 
-  canvas.height = Math.max(
-    1,
-    Math.floor(rect.height * dpr)
-  );
+  const bars = normalizeBars(json);
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if(bars.length < 30)
+    throw Error('بيانات غير كافية للفريم '+tf);
 
-  const w = rect.width;
-  const h = rect.height;
+  return bars;
+}
 
-  ctx.clearRect(0, 0, w, h);
+function ema(values,n) {
 
-  if (!candles.length) {
+  let v = values[0];
+  const a = 2/(n+1);
 
-    ctx.fillStyle = "#a9b7c9";
-    ctx.font = "14px Arial";
-    ctx.textAlign = "center";
+  for(let i=1;i<values.length;i++)
+    v = values[i]*a + v*(1-a);
 
-    ctx.fillText(
-      "اربط مصدر البيانات لعرض الشموع",
-      w / 2,
-      h / 2
-    );
+  return v;
+}
 
+function calc(d) {
+
+  const closes = d.map(x=>x.c);
+  const last = d[d.length-1];
+
+  const e20 = ema(closes.slice(-100),20);
+  const e50 = ema(closes.slice(-150),50);
+  const e100 = ema(closes.slice(-250),100);
+
+  let gains=0, losses=0;
+
+  for(let i=d.length-14;i<d.length;i++) {
+    const z=d[i].c-d[i-1].c;
+
+    if(z>0) gains+=z;
+    else losses-=z;
+  }
+
+  const rs = losses===0
+    ? 100
+    : (gains/14)/(losses/14 || 1e-9);
+
+  const rsi = 100-100/(1+rs);
+
+  const trs=[];
+
+  for(let i=Math.max(1,d.length-14);i<d.length;i++) {
+
+    const p=d[i-1].c;
+    const x=d[i];
+
+    trs.push(Math.max(
+      x.h-x.l,
+      Math.abs(x.h-p),
+      Math.abs(x.l-p)
+    ));
+  }
+
+  const atr =
+    trs.reduce((a,b)=>a+b,0)/Math.max(1,trs.length);
+
+  const old=d[Math.max(0,d.length-21)];
+
+  const change=(last.c-old.c)/old.c*100;
+
+  const bias =
+    e20>e50 && e50>e100 ? 'صاعد' :
+    e20<e50 && e50<e100 ? 'هابط' :
+    'مختلط';
+
+  return {
+    last,e20,e50,e100,rsi,atr,change,bias
+  };
+}
+
+function draw() {
+
+  const dpr=window.devicePixelRatio||1;
+  const r=canvas.getBoundingClientRect();
+
+  canvas.width=Math.max(1,Math.floor(r.width*dpr));
+  canvas.height=Math.max(1,Math.floor(r.height*dpr));
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  const w=r.width;
+  const h=r.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  if(!candles.length) {
+    ctx.fillStyle='#a9b7c9';
+    ctx.font='14px Arial';
+    ctx.textAlign='center';
+    ctx.fillText('بانتظار البيانات',w/2,h/2);
     return;
   }
 
-  const data = candles.slice(-90);
+  const d=candles.slice(-100);
 
-  const min = Math.min(...data.map(x => x.l));
-  const max = Math.max(...data.map(x => x.h));
+  const min=Math.min(...d.map(x=>x.l));
+  const max=Math.max(...d.map(x=>x.h));
 
-  const pad = (max - min) * 0.08 || 1;
+  const pad=(max-min)*.1||1;
 
-  const low = min - pad;
-  const high = max + pad;
+  const lo=min-pad;
+  const hi=max+pad;
 
-  const left = 8;
-  const right = 65;
-  const top = 12;
-  const bottom = 22;
+  const left=8;
+  const right=66;
+  const top=12;
+  const bottom=20;
 
-  const plotW = w - left - right;
-  const plotH = h - top - bottom;
+  const pw=w-left-right;
+  const ph=h-top-bottom;
 
-  function y(value) {
-    return top +
-      ((high - value) / (high - low)) * plotH;
-  }
+  const y=v=>top+(hi-v)/(hi-lo)*ph;
 
-  /* خطوط الشبكة */
+  const step=pw/d.length;
+  const cw=Math.max(2,step*.58);
 
-  ctx.strokeStyle = "#26354b";
-  ctx.lineWidth = 1;
+  ctx.strokeStyle='#26354b';
+  ctx.fillStyle='#a9b7c9';
+  ctx.font='10px Arial';
 
-  ctx.fillStyle = "#a9b7c9";
-  ctx.font = "10px Arial";
-  ctx.textAlign = "left";
+  for(let i=0;i<=4;i++) {
 
-  for (let i = 0; i <= 4; i++) {
-
-    const yy = top + i * plotH / 4;
+    const yy=top+i*ph/4;
 
     ctx.beginPath();
-    ctx.moveTo(left, yy);
-    ctx.lineTo(w - right, yy);
+    ctx.moveTo(left,yy);
+    ctx.lineTo(w-right,yy);
     ctx.stroke();
-
-    const value =
-      high - i * (high - low) / 4;
 
     ctx.fillText(
-      value.toFixed(2),
-      w - right + 5,
-      yy + 3
+      (hi-i*(hi-lo)/4).toFixed(2),
+      w-right+4,
+      yy+3
     );
-
   }
 
-  /* الشموع */
+  d.forEach((x,i)=>{
 
-  const step = plotW / data.length;
-  const candleWidth = Math.max(2, step * 0.58);
+    const xx=left+i*step+step/2;
+    const up=x.c>=x.o;
 
-  data.forEach((c, i) => {
-
-    const x = left + i * step + step / 2;
-
-    const bullish = c.c >= c.o;
-
-    const color = bullish
-      ? "#35c78a"
-      : "#ff737d";
-
-    ctx.strokeStyle = color;
-    ctx.fillStyle = color;
-
-    /* الفتيل */
+    ctx.strokeStyle=up?'#35c78a':'#ff737d';
+    ctx.fillStyle=ctx.strokeStyle;
 
     ctx.beginPath();
-    ctx.moveTo(x, y(c.h));
-    ctx.lineTo(x, y(c.l));
+    ctx.moveTo(xx,y(x.h));
+    ctx.lineTo(xx,y(x.l));
     ctx.stroke();
-
-    /* جسم الشمعة */
-
-    const bodyTop = y(Math.max(c.o, c.c));
-
-    const bodyHeight = Math.max(
-      1,
-      Math.abs(y(c.o) - y(c.c))
-    );
 
     ctx.fillRect(
-      x - candleWidth / 2,
-      bodyTop,
-      candleWidth,
-      bodyHeight
+      xx-cw/2,
+      y(Math.max(x.o,x.c)),
+      cw,
+      Math.max(1,Math.abs(y(x.o)-y(x.c)))
     );
-
   });
 
-}
+  if($('showOverlays').checked && d.length>20) {
 
+    const cls=d.map(x=>x.c);
 
-/* التحليل الوصفي */
+    [
+      ['EMA20',20,'#66c7ff'],
+      ['EMA50',50,'#e8bd63']
+    ].forEach(([label,n,color])=>{
 
-function analyze() {
+      const a=2/(n+1);
+      let v=ema(cls.slice(0,Math.min(n,cls.length)),n);
 
-  if (candles.length < 2) return;
+      ctx.strokeStyle=color;
+      ctx.lineWidth=1.4;
+      ctx.beginPath();
 
-  const last = candles[candles.length - 1];
+      d.forEach((x,i)=>{
 
-  const first =
-    candles[Math.max(0, candles.length - 20)];
+        v=i===0?v:cls[i]*a+v*(1-a);
 
-  const percentage =
-    ((last.c - first.c) / first.c) * 100;
+        const xx=left+i*step+step/2;
 
-  $("lastprice").textContent =
-    "آخر إغلاق: " + last.c.toFixed(2);
+        if(i===0) ctx.moveTo(xx,y(v));
+        else ctx.lineTo(xx,y(v));
 
-  if (percentage > 0.15) {
+      });
 
-    $("trend").textContent =
-      "ميل صاعد خلال العينة";
-
-  } else if (percentage < -0.15) {
-
-    $("trend").textContent =
-      "ميل هابط خلال العينة";
-
-  } else {
-
-    $("trend").textContent =
-      "حركة عرضية خلال العينة";
-
+      ctx.stroke();
+    });
   }
-
-  $("change").textContent =
-    (percentage >= 0 ? "+" : "") +
-    percentage.toFixed(2) + "%";
-
-  const recent = candles.slice(-20);
-
-  const averageRange =
-    recent.reduce(
-      (sum, c) => sum + (c.h - c.l),
-      0
-    ) / recent.length;
-
-  $("volatility").textContent =
-    "متوسط مدى الشمعة: " +
-    averageRange.toFixed(2);
-
-  const timestamp = last.t
-    ? new Date(
-        last.t < 1e12
-          ? last.t * 1000
-          : last.t
-      ).toLocaleString()
-    : "وقت غير متاح";
-
-  $("quality").textContent =
-    candles.length +
-    " شمعة صالحة • " +
-    timestamp;
 
 }
 
+function updateRead() {
 
-/* جلب البيانات */
+  if(candles.length<30) return;
 
-async function loadData() {
+  const a=calc(candles);
 
-  const url = $("endpoint").value.trim();
+  $('lastprice').textContent =
+    'آخر إغلاق: '+a.last.c.toFixed(2);
 
-  if (!url) {
+  $('trend').textContent =
+    a.bias+' • '+(a.change>=0?'+':'')+
+    a.change.toFixed(2)+'%';
 
-    $("status").textContent =
-      "أدخل رابط JSON أولاً.";
+  $('emas').textContent =
+    '20: '+a.e20.toFixed(2)+
+    ' | 50: '+a.e50.toFixed(2)+
+    ' | 100: '+a.e100.toFixed(2);
 
-    return;
-  }
+  $('rsi').textContent=a.rsi.toFixed(1);
 
-  $("status").textContent =
-    "جارٍ جلب البيانات...";
+  $('atr').textContent=a.atr.toFixed(2);
+
+  $('quality').textContent =
+    candles.length+' شمعة صالحة • آخر تحديث '+
+    new Date(a.last.t).toLocaleString('ar-JO');
+}
+
+async function load() {
+
+  const id=++requestId;
+  const frame=currentFrame;
+
+  $('status').textContent=
+    'جارٍ جلب بيانات '+frame+'…';
 
   try {
 
-    const response = await fetch(url, {
-      cache: "no-store"
-    });
+    const b=await getBars(frame);
 
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
+    if(id!==requestId) return;
 
-    const json = await response.json();
+    candles=b;
 
-    const parsed = normalize(json);
+    draw();
+    updateRead();
 
-    if (parsed.length < 2) {
-      throw new Error(
-        "لم يتم العثور على بيانات OHLC صالحة."
-      );
-    }
+    const last=b[b.length-1];
+    const age=Date.now()-last.t;
 
-    candles = parsed;
+    const limit=MINUTES[frame]*60000*2+120000;
 
-    drawChart();
-    analyze();
+    $('status').textContent=
+      'اتصال ناجح • '+b.length+
+      ' شمعة • آخر شمعة منذ '+
+      Math.max(0,Math.round(age/1000))+
+      ' ثانية';
 
-    $("status").textContent =
-      "تم الاتصال بنجاح • " +
-      parsed.length +
-      " شمعة • آخر جلب: " +
-      new Date().toLocaleTimeString();
+    if(age>limit)
+      $('status').textContent +=
+        ' • تنبيه: قد تكون البيانات متأخرة أو السوق مغلق';
 
-  } catch (error) {
+  } catch(e) {
 
-    $("status").textContent =
-      "تعذر جلب البيانات: " +
-      error.message +
-      ". تحقق من الرابط وتوافق CORS.";
-
+    $('status').textContent=
+      'تعذر جلب البيانات: '+e.message+
+      ' • تحقق من CORS أو اتصال المصدر';
   }
-
 }
 
+async function compareFrames() {
 
-/* أزرار الاتصال والتحديث */
+  $('mtfStatus').textContent=
+    'جارٍ تحميل الأطر السبعة…';
 
-$("connect").onclick = () => {
+  const body=$('mtfBody');
+  body.innerHTML='';
+
+  const results=await Promise.all(
+    FRAMES.map(async tf=>{
+
+      try {
+
+        const b=await getBars(tf);
+        mtfCache[tf]=b;
+
+        return {tf,b,a:calc(b)};
+
+      } catch(e) {
+
+        return {tf,error:e.message};
+
+      }
+
+    })
+  );
+
+  for(const x of results) {
+
+    const tr=document.createElement('tr');
+
+    if(x.error) {
+
+      tr.innerHTML=
+        '<td>'+x.tf+'</td><td colspan="3">غير متاح</td>';
+
+    } else {
+
+      tr.innerHTML=
+        '<td>'+x.tf+'</td>'+
+        '<td>'+x.a.bias+'</td>'+
+        '<td>'+x.a.bias+'</td>'+
+        '<td>'+x.b.length+'</td>';
+    }
+
+    body.appendChild(tr);
+  }
+
+  $('mtfStatus').textContent=
+    'انتهت المقارنة. القراءات وصفية وقد تختلف بين الفريمات.';
+}
+
+function start() {
 
   clearInterval(timer);
 
-  loadData();
+  load();
 
-  timer = setInterval(
-    loadData,
-    30000
-  );
+  timer=setInterval(()=>{
+    if(!document.hidden) load();
+  },30000);
+}
 
-};
+$('connect').onclick=start;
+$('refresh').onclick=load;
 
-$("refresh").onclick = loadData;
+$('mtfRefresh').onclick=compareFrames;
 
+$('showOverlays').onchange=draw;
 
-/* اختيار الفريم */
+document.querySelectorAll('[data-frame]').forEach(b=>{
 
-document.querySelectorAll("[data-frame]")
-.forEach(button => {
+  b.onclick=()=>{
 
-  button.onclick = () => {
+    currentFrame=b.dataset.frame;
 
-    document.querySelectorAll("[data-frame]")
-    .forEach(b => b.classList.remove("active"));
+    $('interval').value=currentFrame;
 
-    button.classList.add("active");
+    document.querySelectorAll('[data-frame]')
+      .forEach(x=>x.classList.toggle('active',x===b));
 
-    currentFrame = button.dataset.frame;
-
-    $("interval").value = currentFrame;
-
-    $("status").textContent =
-      "تم اختيار الفريم " +
-      currentFrame +
-      ". يجب أن يدعم مصدر البيانات هذا الفريم.";
-
+    load();
   };
 
 });
 
-$("interval").onchange = event => {
+$('interval').onchange=e=>{
 
-  currentFrame = event.target.value;
+  currentFrame=e.target.value;
 
-  document.querySelectorAll("[data-frame]")
-  .forEach(button => {
+  document.querySelectorAll('[data-frame]')
+    .forEach(x=>x.classList.toggle(
+      'active',
+      x.dataset.frame===currentFrame
+    ));
 
-    button.classList.toggle(
-      "active",
-      button.dataset.frame === currentFrame
-    );
-
-  });
-
+  load();
 };
 
+window.addEventListener('resize',draw);
 
-/* إعادة الرسم عند تغيير حجم الشاشة */
-
-window.addEventListener(
-  "resize",
-  drawChart
-);
-
-drawChart();
+draw();
 
 </script>
-
 </body>
 </html>
